@@ -1,17 +1,17 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CalmCube</title>
-<meta name="claude:search" content="CalmCube is an emotional wellness website for university students. Visitors check in with how they feel, get a personalised Calm Plan of short activities, learn about emotions with a clickable emotion wheel, play calming games such as guided breathing, a feelings quiz, a wellness quiz and mindful colouring, and keep a private mood tracker and journal. Calm sage-green and cream look with rounded cards, similar to a mental health or self-care app.">
+<meta name="claude:search" content="CalmCube is an emotional wellness website for university students. Visitors check in with how they feel, get a personalised Calm Plan of short activities, learn about emotions with a clickable emotion wheel, play calming games such as guided breathing, a feelings quiz, a wellness quiz and mindful colouring, and keep a private mood tracker and journal. Bright, cheerful sky-blue, mint and sunny-yellow look with rounded cards and an optional dark mode, similar to a mental health or self-care app.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700;800&display=swap">
 <style>
 :root{color-scheme:light dark;
---bg:light-dark(#f6f2ea,#121815);--bg2:light-dark(#eef2ec,#18201c);--card:light-dark(#fffdf8,#1d2622);--line:light-dark(#dcd8cc,#2f3a34);
---ink:light-dark(#1f2d27,#e9efe9);--soft:light-dark(#5b6660,#a8b5ad);--btn:light-dark(#3e6b57,#9cc3ae);--btnink:light-dark(#ffffff,#14201a);
---pink:#c5d8c9;--lav:#c9d6dd;--aqua:#b5d6d3;--sun:#ead7b5;--coral:#e5c4ae;--mist:#dad6cc;--dark:#1f2d27}
+--bg:light-dark(#f3f9ff,#0f1a26);--bg2:light-dark(#eaf5ff,#14212f);--card:light-dark(#ffffff,#182838);--line:light-dark(#d6e4f0,#2a3d52);
+--ink:light-dark(#1d2b3a,#e8f1fa);--soft:light-dark(#55667a,#a9bccf);--btn:light-dark(#2e86de,#6ec1f0);--btnink:light-dark(#ffffff,#0f1a26);
+--pink:#a8ebd3;--lav:#d5ccff;--aqua:#9fd8f7;--sun:#ffe27a;--coral:#ffc6ae;--mist:#dde7f0;--dark:#1d2b3a;--blue:#2e86de}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
@@ -25,7 +25,7 @@ p{margin:0 0 .8em}
 a{color:inherit}
 button,input,textarea,select{font:inherit;color:inherit}
 button{cursor:pointer}
-:focus-visible{outline:3px solid #3e6b57;outline-offset:2px}
+:focus-visible{outline:3px solid #2e86de;outline-offset:2px}
 .wrap{max-width:1240px;margin:0 auto}
 .band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
 .lead{font-size:19px;color:var(--soft);max-width:62ch}
@@ -34,9 +34,7 @@ button{cursor:pointer}
 .btn.alt{background:transparent;color:var(--ink);border:2px solid var(--ink)}
 .btn.sm{min-height:44px;padding:0 16px;font-size:15px}
 .chip{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);font-weight:600;font-size:15px}
-.chip[aria-pressed=true]{background:var(--dark);color:#fff;border-color:var(--dark)}
-:root[data-theme=dark] .chip[aria-pressed=true]{background:var(--pink);color:var(--dark);border-color:var(--pink)}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .chip[aria-pressed=true]{background:var(--pink);color:var(--dark);border-color:var(--pink)}}
+.chip[aria-pressed=true]{background:var(--btn);color:var(--btnink);border-color:var(--btn)}
 .card{background:var(--card);border-radius:28px;padding:clamp(18px,2.4vw,28px);border:1px solid var(--line)}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .grid{display:grid;gap:18px}
@@ -51,15 +49,17 @@ header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 8
 .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px;text-decoration:none;flex:none}
 nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-left:auto}
 nav::-webkit-scrollbar{display:none}
-nav a{flex:none;padding:10px 12px;border-radius:999px;text-decoration:none;font-weight:600;font-size:15px;color:var(--soft)}
+nav a{flex:none;padding:10px 10px;border-radius:999px;text-decoration:none;font-weight:600;font-size:15px;color:var(--soft)}
 nav a:hover{background:var(--card);color:var(--ink)}
-@media(max-width:760px){.bar{flex-wrap:wrap;gap:4px}nav{margin-left:0;width:100%}}
+#themeBtn{flex:none;display:inline-flex;align-items:center;gap:8px}
+#themeBtn svg{width:18px;height:18px}
+@media(max-width:760px){.bar{flex-wrap:wrap;gap:4px}.logo{flex:1}nav{margin-left:0;width:100%;order:3}}
 
 /* hero */
 #home{background:radial-gradient(60% 70% at 85% 20%,color-mix(in srgb,var(--aqua) 55%,transparent),transparent),radial-gradient(50% 60% at 60% 90%,color-mix(in srgb,var(--lav) 50%,transparent),transparent),var(--bg)}
 .hero{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
 @media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}}
-.dash{background:color-mix(in srgb,var(--card) 82%,transparent);border:1.5px solid var(--line);border-radius:36px;padding:clamp(18px,2.6vw,30px);box-shadow:0 30px 60px -30px rgba(40,70,55,.25)}
+.dash{background:color-mix(in srgb,var(--card) 82%,transparent);border:1.5px solid var(--line);border-radius:36px;padding:clamp(18px,2.6vw,30px);box-shadow:0 30px 60px -30px rgba(46,134,222,.2)}
 .dash-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:18px}
 .dash-top b{font-size:26px;font-weight:800}
 .dgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px}
@@ -108,7 +108,7 @@ nav a:hover{background:var(--card);color:var(--ink)}
 .mood[aria-pressed=true]{border-color:var(--ink);background:var(--card)}
 .ints{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .int{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);font-weight:800}
-.int[aria-pressed=true]{background:var(--dark);color:#fff;border-color:var(--dark)}
+.int[aria-pressed=true]{background:var(--btn);color:var(--btnink);border-color:var(--btn)}
 .err{color:#c0264b;font-weight:700}
 :root[data-theme=dark] .err{color:#ff8fa8}
 .side{position:sticky;top:96px}
@@ -116,25 +116,25 @@ nav a:hover{background:var(--card);color:var(--ink)}
 
 /* plan */
 #plan{background:var(--pink);color:var(--dark)}
-#plan .muted,#plan .small{color:#47554e}
+#plan .muted,#plan .small{color:#4a5a6e}
 .planhead{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin-bottom:22px}
 .planhead svg{width:72px;height:72px;flex:none}
 .pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 @media(max-width:860px){.pgrid{grid-template-columns:minmax(0,1fr)}}
 .pc{background:#fff;border-radius:26px;padding:22px;display:flex;flex-direction:column;gap:8px;color:var(--dark)}
 .pc .tag{align-self:flex-start;padding:4px 12px;border-radius:999px;font-weight:700;font-size:14px}
-.pc .btn{margin-top:auto;align-self:flex-start;background:var(--dark);color:#fff}
+.pc .btn{margin-top:auto;align-self:flex-start;background:var(--blue);color:#fff}
 .help{margin-top:18px;background:var(--sun);border-radius:26px;padding:20px 22px;color:var(--dark);border:2px solid var(--dark)}
 
 /* play */
 .play{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 @media(max-width:860px){.play{grid-template-columns:minmax(0,1fr)}}
 .game{border-radius:32px;padding:clamp(18px,2.4vw,28px);color:var(--dark);display:flex;flex-direction:column;gap:10px}
-.game .small{color:#47554e}
-.game .btn{background:var(--dark);color:#fff}
+.game .small{color:#4a5a6e}
+.game .btn{background:var(--blue);color:#fff}
 .game .btn.alt{background:transparent;color:var(--dark);border-color:var(--dark)}
 .breathe{display:grid;place-items:center;height:260px}
-#orb{width:110px;height:110px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,var(--aqua) 55%,#7fafab);display:grid;place-items:center;font-weight:800;color:var(--dark);transition:transform 4s ease-in-out;box-shadow:0 0 0 18px rgba(255,255,255,.35),0 0 0 36px rgba(255,255,255,.18)}
+#orb{width:110px;height:110px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,var(--aqua) 55%,#6ec1f0);display:grid;place-items:center;font-weight:800;color:var(--dark);transition:transform 4s ease-in-out;box-shadow:0 0 0 18px rgba(255,255,255,.35),0 0 0 36px rgba(255,255,255,.18)}
 .qopt{display:grid;gap:8px}
 .qopt button{min-height:48px;border-radius:16px;border:1.5px solid var(--dark);background:#fff;font-weight:700;text-align:left;padding:8px 16px;color:var(--dark)}
 .qopt button.ok{background:#bdf0c9}.qopt button.no{background:#ffd0d6}
@@ -200,8 +200,8 @@ details ul{margin:.6em 0 0;padding-left:1.1em}
 details li{margin-bottom:.4em}
 
 /* support */
-#support{background:var(--dark);color:#eef0f7}
-#support .muted{color:#b9bdd0}
+#support{background:var(--bg2);color:var(--ink)}
+#support .muted{color:var(--soft)}
 .sgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(20px,4vw,48px)}
 @media(max-width:900px){.sgrid{grid-template-columns:minmax(0,1fr)}}
 .lines{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
@@ -210,14 +210,14 @@ details li{margin-bottom:.4em}
 .lines b{display:block;font-size:24px;font-weight:800}
 .lines a{font-weight:800;text-decoration:none}
 .signs li{margin-bottom:.5em}
-footer{background:var(--dark);color:#b9bdd0;border-top:1px solid #2e3246;padding:28px max(5vw,16px);font-size:15px}
+footer{background:var(--card);color:var(--soft);border-top:1px solid var(--line);padding:28px max(5vw,16px);font-size:15px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between}
 
 /* modal */
 .modal{position:fixed;inset:0;z-index:50;background:rgba(10,10,20,.5);display:grid;place-items:center;padding:16px}
 .mbox{background:var(--card);color:var(--ink);border-radius:28px;padding:26px;width:min(560px,100%);max-height:90vh;overflow:auto}
 .mbox ol{padding-left:1.2em}
-.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--dark);color:#fff;padding:12px 20px;border-radius:999px;font-weight:700;z-index:60;max-width:calc(100% - 32px)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--blue);color:#fff;padding:12px 20px;border-radius:999px;font-weight:700;z-index:60;max-width:calc(100% - 32px)}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}#orb,#spinG,#wheel path{transition:none!important}}
 </style>
 </head>
@@ -226,12 +226,13 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-bet
 <header>
   <div class="bar">
     <a class="logo" href="#home" aria-label="CalmCube home">
-      <svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3 35 11.5v17L20 37 5 28.5v-17z" fill="#c9d6dd" stroke="#16161d" stroke-width="2.2" stroke-linejoin="round"/><path d="M5 11.5 20 20l15-8.5M20 20v17" fill="none" stroke="#16161d" stroke-width="2.2" stroke-linejoin="round"/><path d="M20 3 35 11.5 20 20 5 11.5z" fill="#c5d8c9" stroke="#16161d" stroke-width="2.2" stroke-linejoin="round"/><path d="M20 20 35 11.5v17L20 37z" fill="#b5d6d3" stroke="#16161d" stroke-width="2.2" stroke-linejoin="round"/></svg>
+      <svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3 35 11.5v17L20 37 5 28.5v-17z" fill="#d5ccff" stroke="#16161d" stroke-width="2.2" stroke-linejoin="round"/><path d="M5 11.5 20 20l15-8.5M20 20v17" fill="none" stroke="#16161d" stroke-width="2.2" stroke-linejoin="round"/><path d="M20 3 35 11.5 20 20 5 11.5z" fill="#a8ebd3" stroke="#16161d" stroke-width="2.2" stroke-linejoin="round"/><path d="M20 20 35 11.5v17L20 37z" fill="#9fd8f7" stroke="#16161d" stroke-width="2.2" stroke-linejoin="round"/></svg>
       CalmCube
     </a>
     <nav aria-label="Main">
-      <a href="#learn">Learn</a><a href="#checkin">Check-in</a><a href="#plan">Calm Plan</a><a href="#play">Play &amp; Relax</a><a href="#library">Activities</a><a href="#tracker">Mood Tracker</a><a href="#journal">Reflection</a><a href="#guides">Student Guides</a><a href="#support">Get Support</a>
+      <a href="#learn">Learn</a><a href="#checkin">Check-in</a><a href="#play">Play &amp; Relax</a><a href="#library">Activities</a><a href="#tracker">Mood Tracker</a><a href="#journal">Reflection</a><a href="#guides">Student Guides</a><a href="#support">Get Support</a>
     </nav>
+    <button class="chip" id="themeBtn" type="button" aria-pressed="false"></button>
   </div>
 </header>
 
@@ -266,7 +267,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-bet
           <h3 style="margin:0">This week</h3>
           <svg class="ring" viewBox="0 0 120 120" role="img" aria-labelledby="ringLbl">
             <circle cx="60" cy="60" r="48" fill="none" stroke="var(--line)" stroke-width="14"/>
-            <circle id="ringArc" cx="60" cy="60" r="48" fill="none" stroke="#c5d8c9" stroke-width="14" stroke-linecap="round" stroke-dasharray="0 302" transform="rotate(-90 60 60)"/>
+            <circle id="ringArc" cx="60" cy="60" r="48" fill="none" stroke="#a8ebd3" stroke-width="14" stroke-linecap="round" stroke-dasharray="0 302" transform="rotate(-90 60 60)"/>
             <text id="ringPct" x="60" y="62" text-anchor="middle" font-size="24" font-weight="800">0/7</text>
             <text x="60" y="80" text-anchor="middle" font-size="9" id="ringLbl">days checked in</text>
           </svg>
@@ -470,7 +471,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-bet
 <section id="support" class="band">
   <div class="wrap sgrid">
     <div>
-      <p class="kick" style="color:#b9bdd0">Need more support?</p>
+      <p class="kick">Need more support?</p>
       <h2>You don't have to handle it alone</h2>
       <p class="muted">CalmCube is for everyday self-care. It cannot replace a counsellor, doctor or someone you trust. Reach out if:</p>
       <ul class="signs">
@@ -490,7 +491,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-bet
         <div style="background:var(--sun)">Talian Kasih<b><a href="tel:15999">15999</a></b>24-hour support line</div>
         <div style="background:var(--pink);grid-column:1/-1">Campus counselling unit<b>Phone: ____________</b>Location and hours: ____________</div>
       </div>
-      <p class="small" style="color:#b9bdd0;margin-top:10px">Check numbers and opening hours before relying on them; services can change.</p>
+      <p class="small" style="margin-top:10px">Check numbers and opening hours before relying on them; services can change.</p>
     </div>
   </div>
 </section>
@@ -498,7 +499,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-bet
 
 <footer>
   <div class="wrap">
-    <span><b style="color:#fff">CalmCube</b> · Check in. Find your calm. Take your next step.</span>
+    <span><b style="color:var(--ink)">CalmCube</b> · Check in. Find your calm. Take your next step.</span>
     <span>A student wellness project. Not a medical service. Your data stays in your browser.</span>
   </div>
 </footer>
@@ -518,6 +519,16 @@ const dk=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const fmt=t=>new Date(t).toLocaleDateString('en-GB',{day:'numeric',month:'short'})+', '+new Date(t).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+/* ---------- theme: always opens light, button switches ---------- */
+{
+ const sun='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+ const moon='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>';
+ const root=document.documentElement,btn=document.getElementById('themeBtn');
+ const set=t=>{root.dataset.theme=t;const d=t==='dark';btn.innerHTML=(d?sun:moon)+(d?'Light mode':'Dark mode');btn.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode')};
+ set('light');
+ btn.addEventListener('click',()=>set(root.dataset.theme==='dark'?'light':'dark'));
+}
+
 /* ---------- storage ---------- */
 const KEY='calmcube-v1';
 let db={log:[],journal:[],grat:[]};
@@ -536,12 +547,12 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeM()});
 
 /* ---------- data ---------- */
 const MOODS={
- happy:{n:'Happy',c:'#ead7b5',msg:'Lovely. Let’s help this feeling last.',sub:'Good moments are worth noticing. Savouring them builds resilience for harder days.'},
- anxious:{n:'Anxious',c:'#b5d6d3',msg:'Let’s take things slowly.',sub:'Anxiety speeds everything up. Slowing your breath and coming back to the present can help.'},
- sad:{n:'Sad',c:'#c9d6dd',msg:'It’s okay to feel low. Be gentle with yourself today.',sub:'Sadness often asks for comfort and connection, not for fixing everything at once.'},
- frustrated:{n:'Frustrated',c:'#e5c4ae',msg:'That sounds hard. Let’s give the feeling somewhere to go.',sub:'Frustration carries energy. A pause first, then movement or words, helps it pass safely.'},
- exhausted:{n:'Exhausted',c:'#dad6cc',msg:'Your body is asking for rest.',sub:'Tiredness makes everything feel heavier. A real break is productive, not lazy.'},
- overwhelmed:{n:'Overwhelmed',c:'#c5d8c9',msg:'One thing at a time is enough.',sub:'When everything feels urgent, getting it out of your head and choosing one small step helps.'}
+ happy:{n:'Happy',c:'#ffe27a',msg:'Lovely. Let’s help this feeling last.',sub:'Good moments are worth noticing. Savouring them builds resilience for harder days.'},
+ anxious:{n:'Anxious',c:'#9fd8f7',msg:'Let’s take things slowly.',sub:'Anxiety speeds everything up. Slowing your breath and coming back to the present can help.'},
+ sad:{n:'Sad',c:'#d5ccff',msg:'It’s okay to feel low. Be gentle with yourself today.',sub:'Sadness often asks for comfort and connection, not for fixing everything at once.'},
+ frustrated:{n:'Frustrated',c:'#ffc6ae',msg:'That sounds hard. Let’s give the feeling somewhere to go.',sub:'Frustration carries energy. A pause first, then movement or words, helps it pass safely.'},
+ exhausted:{n:'Exhausted',c:'#dde7f0',msg:'Your body is asking for rest.',sub:'Tiredness makes everything feel heavier. A real break is productive, not lazy.'},
+ overwhelmed:{n:'Overwhelmed',c:'#a8ebd3',msg:'One thing at a time is enough.',sub:'When everything feels urgent, getting it out of your head and choosing one small step helps.'}
 };
 const MK=Object.keys(MOODS);
 const NEEDS={relax:'I need to relax',motivation:'I need motivation',organise:'I need to organise my thoughts',talk:'I need someone to talk to',break:'I just need a break'};
@@ -560,24 +571,24 @@ function face(m){
 }
 
 const ACTS=[
- {id:'breathe',n:'Breathe with Me',m:3,c:'#b5d6d3',moods:['anxious','overwhelmed','frustrated'],needs:['relax','break'],d:'An animated circle guides slow 4-4-6 breathing.',steps:['Sit comfortably and drop your shoulders.','Breathe in through your nose for 4 seconds.','Hold gently for 4 seconds.','Breathe out slowly through your mouth for 6 seconds.','Repeat 5 to 8 times.'],go:'g-breathe'},
- {id:'ground',n:'5-4-3-2-1 grounding',m:5,c:'#c9d6dd',moods:['anxious','overwhelmed'],needs:['relax','organise'],d:'Use your five senses to come back to the present.',steps:['Name 5 things you can see.','Name 4 things you can feel, such as your feet on the floor.','Name 3 things you can hear.','Name 2 things you can smell.','Name 1 thing you can taste.']},
- {id:'dump',n:'Brain dump',m:5,c:'#c5d8c9',moods:['overwhelmed','anxious'],needs:['organise'],d:'Empty every worry and task onto the page.',steps:['Set a timer for 5 minutes.','Write down everything on your mind, without sorting it.','Circle what you can act on this week.','Cross out what is outside your control.','Pick one circled item for today.'],go:'journal'},
- {id:'onetask',n:'One small task',m:10,c:'#ead7b5',moods:['overwhelmed','exhausted','sad'],needs:['motivation','organise'],d:'Shrink a big job into a 10-minute first step.',steps:['Choose the task you are avoiding.','Ask: what is the smallest first step? (open the file, write the title)','Do only that for 10 minutes.','Stop or continue; either is fine.','Notice that you started.']},
- {id:'grat',n:'Three good things',m:5,c:'#c9d6dd',moods:['sad','happy'],needs:['motivation','relax'],d:'Notice three things that went okay today.',steps:['Think back over your day.','Write three things that went okay, however small.','For one of them, note why it happened.'],go:'g-gratitude'},
- {id:'stop',n:'Pause and reset (STOP)',m:2,c:'#e5c4ae',moods:['frustrated','anxious'],needs:['relax','break'],d:'A two-minute pause before you react.',steps:['Stop what you are doing.','Take one slow breath.','Observe: what am I feeling, and where in my body?','Proceed with one calm, chosen action.']},
- {id:'stretch',n:'Gentle desk stretch',m:5,c:'#b5d6d3',moods:['exhausted','frustrated','anxious'],needs:['break','relax'],d:'Release tension in your neck, shoulders and back.',steps:['Roll your shoulders back 5 times.','Tilt your head to each side for 10 seconds.','Interlace your fingers and stretch your arms up.','Twist gently left and right while seated.','Stand and shake out your hands.']},
- {id:'screen',n:'Screen-free break',m:10,c:'#dad6cc',moods:['exhausted','overwhelmed'],needs:['break','relax'],d:'Ten minutes away from every screen.',steps:['Put your phone face down or in another room.','Look out of a window or at something far away.','Drink a glass of water.','Close your eyes for a minute before going back.']},
- {id:'walk',n:'Ten-minute walk',m:10,c:'#ead7b5',moods:['sad','frustrated','exhausted'],needs:['motivation','break'],d:'Gentle movement lifts energy and mood.',steps:['Step outside or walk along a corridor.','Walk at a comfortable pace.','Notice three things you have not noticed before.','Return and drink some water.']},
- {id:'reach',n:'Message someone you trust',m:5,c:'#c5d8c9',moods:['sad','anxious','overwhelmed','frustrated'],needs:['talk'],d:'A short message can make a heavy day lighter.',steps:['Think of one person who usually makes you feel okay.','Send a simple message, such as “Hey, rough day. Free to talk later?”','If no one comes to mind, contact your campus counselling unit.'],go:'support'},
- {id:'write',n:'Write it out',m:10,c:'#c9d6dd',moods:['sad','frustrated','happy','anxious'],needs:['organise','talk'],d:'Put the feeling into words in your private journal.',steps:['Open My Reflection.','Choose a prompt or write freely.','Write without editing for 10 minutes.'],go:'journal'},
- {id:'kind',n:'Kind words to yourself',m:2,c:'#e5c4ae',moods:['sad','anxious','overwhelmed'],needs:['motivation','relax'],d:'Talk to yourself like you would to a friend.',steps:['Notice a harsh thought, such as “I’m so behind.”','Ask: what would I say to a friend thinking this?','Say or write that kinder sentence to yourself.'],go:'g-affirm'},
- {id:'quiz',n:'Name that feeling',m:5,c:'#c5d8c9',moods:['frustrated','happy','sad','overwhelmed'],needs:['organise'],d:'A quick quiz to sharpen your emotional vocabulary.',steps:['Read each everyday situation.','Choose the feeling that fits best.','Read the tip after each answer.'],go:'g-quiz'},
- {id:'savour',n:'Savour the moment',m:3,c:'#ead7b5',moods:['happy'],needs:['relax','break'],d:'Make a good feeling last a little longer.',steps:['Pause and notice what feels good right now.','Name the feeling out loud or in writing.','Share it with someone, or note it in your journal.']},
- {id:'sprint',n:'25-minute focus sprint',m:25,c:'#b5d6d3',moods:['happy','overwhelmed','exhausted'],needs:['motivation','organise'],d:'Use good energy for one focused block of work.',steps:['Choose one task and close other tabs.','Set a 25-minute timer.','Work only on that task.','Take a 5-minute break when it ends.']},
- {id:'colour',n:'Colour Your Calm',m:10,c:'#dad6cc',moods:['anxious','overwhelmed','sad','frustrated'],needs:['relax','break'],d:'Slow, mindful colouring to quieten busy thoughts.',steps:['Choose a colour you like.','Tap each shape slowly, one at a time.','Notice the colours and shapes instead of your worries.','Stop whenever you feel calmer.'],go:'g-colour'},
- {id:'wquiz',n:'Emotional Wellness Quiz',m:5,c:'#b5d6d3',moods:['happy','exhausted'],needs:['motivation','organise'],d:'Eight quick questions about looking after your emotional health.',steps:['Read each question.','Choose the answer you think is best.','Read the short explanation after each answer.'],go:'g-wquiz'},
- {id:'music',n:'Three-song break',m:10,c:'#dad6cc',moods:['sad','exhausted','happy','frustrated'],needs:['break','relax','motivation'],d:'Let music shift your mood for ten minutes.',steps:['Pick three songs that match how you want to feel.','Listen without doing anything else.','Notice how your body feels after.']}
+ {id:'breathe',n:'Breathe with Me',m:3,c:'#9fd8f7',moods:['anxious','overwhelmed','frustrated'],needs:['relax','break'],d:'An animated circle guides slow 4-4-6 breathing.',steps:['Sit comfortably and drop your shoulders.','Breathe in through your nose for 4 seconds.','Hold gently for 4 seconds.','Breathe out slowly through your mouth for 6 seconds.','Repeat 5 to 8 times.'],go:'g-breathe'},
+ {id:'ground',n:'5-4-3-2-1 grounding',m:5,c:'#d5ccff',moods:['anxious','overwhelmed'],needs:['relax','organise'],d:'Use your five senses to come back to the present.',steps:['Name 5 things you can see.','Name 4 things you can feel, such as your feet on the floor.','Name 3 things you can hear.','Name 2 things you can smell.','Name 1 thing you can taste.']},
+ {id:'dump',n:'Brain dump',m:5,c:'#a8ebd3',moods:['overwhelmed','anxious'],needs:['organise'],d:'Empty every worry and task onto the page.',steps:['Set a timer for 5 minutes.','Write down everything on your mind, without sorting it.','Circle what you can act on this week.','Cross out what is outside your control.','Pick one circled item for today.'],go:'journal'},
+ {id:'onetask',n:'One small task',m:10,c:'#ffe27a',moods:['overwhelmed','exhausted','sad'],needs:['motivation','organise'],d:'Shrink a big job into a 10-minute first step.',steps:['Choose the task you are avoiding.','Ask: what is the smallest first step? (open the file, write the title)','Do only that for 10 minutes.','Stop or continue; either is fine.','Notice that you started.']},
+ {id:'grat',n:'Three good things',m:5,c:'#d5ccff',moods:['sad','happy'],needs:['motivation','relax'],d:'Notice three things that went okay today.',steps:['Think back over your day.','Write three things that went okay, however small.','For one of them, note why it happened.'],go:'g-gratitude'},
+ {id:'stop',n:'Pause and reset (STOP)',m:2,c:'#ffc6ae',moods:['frustrated','anxious'],needs:['relax','break'],d:'A two-minute pause before you react.',steps:['Stop what you are doing.','Take one slow breath.','Observe: what am I feeling, and where in my body?','Proceed with one calm, chosen action.']},
+ {id:'stretch',n:'Gentle desk stretch',m:5,c:'#9fd8f7',moods:['exhausted','frustrated','anxious'],needs:['break','relax'],d:'Release tension in your neck, shoulders and back.',steps:['Roll your shoulders back 5 times.','Tilt your head to each side for 10 seconds.','Interlace your fingers and stretch your arms up.','Twist gently left and right while seated.','Stand and shake out your hands.']},
+ {id:'screen',n:'Screen-free break',m:10,c:'#dde7f0',moods:['exhausted','overwhelmed'],needs:['break','relax'],d:'Ten minutes away from every screen.',steps:['Put your phone face down or in another room.','Look out of a window or at something far away.','Drink a glass of water.','Close your eyes for a minute before going back.']},
+ {id:'walk',n:'Ten-minute walk',m:10,c:'#ffe27a',moods:['sad','frustrated','exhausted'],needs:['motivation','break'],d:'Gentle movement lifts energy and mood.',steps:['Step outside or walk along a corridor.','Walk at a comfortable pace.','Notice three things you have not noticed before.','Return and drink some water.']},
+ {id:'reach',n:'Message someone you trust',m:5,c:'#a8ebd3',moods:['sad','anxious','overwhelmed','frustrated'],needs:['talk'],d:'A short message can make a heavy day lighter.',steps:['Think of one person who usually makes you feel okay.','Send a simple message, such as “Hey, rough day. Free to talk later?”','If no one comes to mind, contact your campus counselling unit.'],go:'support'},
+ {id:'write',n:'Write it out',m:10,c:'#d5ccff',moods:['sad','frustrated','happy','anxious'],needs:['organise','talk'],d:'Put the feeling into words in your private journal.',steps:['Open My Reflection.','Choose a prompt or write freely.','Write without editing for 10 minutes.'],go:'journal'},
+ {id:'kind',n:'Kind words to yourself',m:2,c:'#ffc6ae',moods:['sad','anxious','overwhelmed'],needs:['motivation','relax'],d:'Talk to yourself like you would to a friend.',steps:['Notice a harsh thought, such as “I’m so behind.”','Ask: what would I say to a friend thinking this?','Say or write that kinder sentence to yourself.'],go:'g-affirm'},
+ {id:'quiz',n:'Name that feeling',m:5,c:'#a8ebd3',moods:['frustrated','happy','sad','overwhelmed'],needs:['organise'],d:'A quick quiz to sharpen your emotional vocabulary.',steps:['Read each everyday situation.','Choose the feeling that fits best.','Read the tip after each answer.'],go:'g-quiz'},
+ {id:'savour',n:'Savour the moment',m:3,c:'#ffe27a',moods:['happy'],needs:['relax','break'],d:'Make a good feeling last a little longer.',steps:['Pause and notice what feels good right now.','Name the feeling out loud or in writing.','Share it with someone, or note it in your journal.']},
+ {id:'sprint',n:'25-minute focus sprint',m:25,c:'#9fd8f7',moods:['happy','overwhelmed','exhausted'],needs:['motivation','organise'],d:'Use good energy for one focused block of work.',steps:['Choose one task and close other tabs.','Set a 25-minute timer.','Work only on that task.','Take a 5-minute break when it ends.']},
+ {id:'colour',n:'Colour Your Calm',m:10,c:'#dde7f0',moods:['anxious','overwhelmed','sad','frustrated'],needs:['relax','break'],d:'Slow, mindful colouring to quieten busy thoughts.',steps:['Choose a colour you like.','Tap each shape slowly, one at a time.','Notice the colours and shapes instead of your worries.','Stop whenever you feel calmer.'],go:'g-colour'},
+ {id:'wquiz',n:'Emotional Wellness Quiz',m:5,c:'#9fd8f7',moods:['happy','exhausted'],needs:['motivation','organise'],d:'Eight quick questions about looking after your emotional health.',steps:['Read each question.','Choose the answer you think is best.','Read the short explanation after each answer.'],go:'g-wquiz'},
+ {id:'music',n:'Three-song break',m:10,c:'#dde7f0',moods:['sad','exhausted','happy','frustrated'],needs:['break','relax','motivation'],d:'Let music shift your mood for ten minutes.',steps:['Pick three songs that match how you want to feel.','Listen without doing anything else.','Notice how your body feels after.']}
 ];
 
 const AFF=['You don’t have to figure everything out today.','Progress doesn’t have to be perfect to be meaningful.','Resting is part of working, not the opposite of it.','One hard day is not a hard life.','You are allowed to ask for help.','Your worth is not your grade.','Small steps still move you forward.','It’s okay to not feel okay.','You have handled difficult things before.','Breathe. This moment will pass.','Doing your best looks different every day.','Being kind to yourself is a skill you can practise.'];
@@ -590,7 +601,7 @@ safe('hero',()=>{
   book:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 21V5M8 7h7" fill="none" stroke="#16161d" stroke-width="2" stroke-linejoin="round"/>',
   leaf:'<path d="M5 19C5 9 11 4 20 4c0 9-5 15-15 15zM5 19l8-8" fill="none" stroke="#16161d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
   star:'<path d="M12 3l2.2 6.2L20 12l-5.8 2.8L12 21l-2.2-6.2L4 12l5.8-2.8z" fill="none" stroke="#16161d" stroke-width="2" stroke-linejoin="round"/>'};
- const tiles=[['Breathe','wind','#c5d8c9','g-breathe'],['Journal','book','#c9d6dd','journal'],['Grounding','leaf','#b5d6d3','library'],['Gratitude','star','#ead7b5','g-gratitude']];
+ const tiles=[['Breathe','wind','#a8ebd3','g-breathe'],['Journal','book','#d5ccff','journal'],['Grounding','leaf','#9fd8f7','library'],['Gratitude','star','#ffe27a','g-gratitude']];
  $('#heroActs').innerHTML=tiles.map(t=>`<button class="tile act" style="background:${t[2]}" data-go="${t[3]}"><i><svg viewBox="0 0 24 24" aria-hidden="true">${ic[t[1]]}</svg></i>${t[0]}</button>`).join('');
  $('#heroActs').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go)});
  $('#heroAffirmBtn').onclick=()=>{affI=(affI+1)%AFF.length;showAff()};
@@ -661,7 +672,7 @@ function planFor(e){return ACTS.map(a=>({a,s:(a.moods.includes(e.mood)?2:0)+(a.n
 function renderPlan(e,example){
  const m=MOODS[e.mood],list=planFor(e),neg=e.mood!=='happy';
  const urgent=e.need==='talk'||(neg&&e.int>=4);
- $('#planBox').innerHTML=`<p class="kick" style="color:#47554e">Your Calm Plan${example?' (example)':''}</p>
+ $('#planBox').innerHTML=`<p class="kick" style="color:#4a5a6e">Your Calm Plan${example?' (example)':''}</p>
  <div class="planhead">${face(e.mood)}<div><h2 style="margin:0">${m.msg}</h2><p class="muted" style="margin:.3em 0 0">You selected <b>${m.n}</b> · intensity ${e.int}/5 · ${esc(e.cause)} · “${NEEDS[e.need]}”</p></div></div>
  <p style="max-width:62ch">${m.sub}</p>
  <div class="pgrid">${list.map(a=>`<div class="pc"><span class="tag" style="background:${a.c}">${a.m} min</span><h3 style="margin:0">${a.n}</h3><p style="margin:0">${a.d}</p><button class="btn sm" data-act="${a.id}">Start</button></div>`).join('')}</div>
@@ -730,7 +741,7 @@ safe('wquiz',()=>{
 
 /* ---------- colouring ---------- */
 safe('colour',()=>{
- const P=['#c5d8c9','#8fb09b','#b5d6d3','#7fafab','#c9d6dd','#9fb6c8','#ead7b5','#e5c4ae','#dad6cc','#ffffff'];
+ const P=['#a8ebd3','#5ccb9f','#9fd8f7','#6ec1f0','#d5ccff','#a99cf0','#ffe27a','#ffc6ae','#dde7f0','#ffffff'];
  let cur=P[1];const cx=120,cy=120;let shapes=[];
  const petal=(r0,r1,w,a)=>{const rad=a*Math.PI/180,c=Math.cos(rad),s=Math.sin(rad),pt=(x,y)=>[cx+x*c-y*s,cy+x*s+y*c];
   const [ax,ay]=pt(r0,0),[bx,by]=pt(r1,0),[c1x,c1y]=pt((r0+r1)/2,w),[c2x,c2y]=pt((r0+r1)/2,-w);
@@ -757,7 +768,7 @@ safe('colour',()=>{
 /* ---------- spinner ---------- */
 safe('spin',()=>{
  const S=['Drink water','Stretch 2 min','Step outside','Text a friend','Tidy your desk','Breathe 4-4-6','Play one song','3 good things'];
- const C=['#c5d8c9','#b5d6d3','#ead7b5','#c9d6dd','#e5c4ae','#dad6cc','#b5d6d3','#c5d8c9'];
+ const C=['#a8ebd3','#9fd8f7','#ffe27a','#d5ccff','#ffc6ae','#dde7f0','#9fd8f7','#a8ebd3'];
  const n=S.length,cx=100,cy=100,R=96;let rot=0,busy=false;
  $('#spinG').innerHTML=S.map((s,i)=>{const a0=(i/n)*2*Math.PI-Math.PI/2,a1=((i+1)/n)*2*Math.PI-Math.PI/2,am=(a0+a1)/2;
   const p=(a)=>[cx+R*Math.cos(a),cy+R*Math.sin(a)];const [x0,y0]=p(a0),[x1,y1]=p(a1);const deg=am*180/Math.PI;
