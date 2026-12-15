@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CalmCube</title>
+<meta name="claude:search" content="CalmCube is an emotional wellness website for university students. Visitors check in with how they feel, get a personalised Calm Plan of short activities, learn about emotions with a clickable emotion wheel, play calming games such as guided breathing, a feelings quiz, a wellness quiz and mindful colouring, and keep a private mood tracker and journal. Calm sage-green and cream look with rounded cards, similar to a mental health or self-care app.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f2ea,#121815);--bg2:light-dark(#eef2ec,#18201c);--card:light-dark(#fffdf8,#1d2622);--line:light-dark(#dcd8cc,#2f3a34);
+--ink:light-dark(#1f2d27,#e9efe9);--soft:light-dark(#5b6660,#a8b5ad);--btn:light-dark(#3e6b57,#9cc3ae);--btnink:light-dark(#ffffff,#14201a);
+--pink:#c5d8c9;--lav:#c9d6dd;--aqua:#b5d6d3;--sun:#ead7b5;--coral:#e5c4ae;--mist:#dad6cc;--dark:#1f2d27}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Urbanist,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+img,svg{max-width:100%}
+h1,h2,h3{line-height:1.08;margin:0 0 .4em}
+h1{font-size:clamp(36px,5.2vw,58px);font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(30px,3.8vw,44px);font-weight:800;letter-spacing:-.01em}
+h3{font-size:21px;font-weight:700}
+p{margin:0 0 .8em}
+a{color:inherit}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #3e6b57;outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.lead{font-size:19px;color:var(--soft);max-width:62ch}
+.kick{font-weight:700;color:var(--soft);margin-bottom:.3em}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;border:0;background:var(--btn);color:var(--btnink);font-weight:700;text-decoration:none}
+.btn.alt{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+.btn.sm{min-height:44px;padding:0 16px;font-size:15px}
+.chip{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);font-weight:600;font-size:15px}
+.chip[aria-pressed=true]{background:var(--dark);color:#fff;border-color:var(--dark)}
+:root[data-theme=dark] .chip[aria-pressed=true]{background:var(--pink);color:var(--dark);border-color:var(--pink)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .chip[aria-pressed=true]{background:var(--pink);color:var(--dark);border-color:var(--pink)}}
+.card{background:var(--card);border-radius:28px;padding:clamp(18px,2.4vw,28px);border:1px solid var(--line)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.grid{display:grid;gap:18px}
+.muted{color:var(--soft)}
+.small{font-size:14px;color:var(--soft)}
+.tile{border-radius:22px;padding:16px;color:var(--dark);border:1.5px solid rgba(22,22,29,.55)}
+.hidden{display:none!important}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:16px;max-width:1240px;margin:0 auto;padding:10px max(5vw,16px)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px;text-decoration:none;flex:none}
+nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-left:auto}
+nav::-webkit-scrollbar{display:none}
+nav a{flex:none;padding:10px 12px;border-radius:999px;text-decoration:none;font-weight:600;font-size:15px;color:var(--soft)}
+nav a:hover{background:var(--card);color:var(--ink)}
+@media(max-width:760px){.bar{flex-wrap:wrap;gap:4px}nav{margin-left:0;width:100%}}
+
+/* hero */
+#home{background:radial-gradient(60% 70% at 85% 20%,color-mix(in srgb,var(--aqua) 55%,transparent),transparent),radial-gradient(50% 60% at 60% 90%,color-mix(in srgb,var(--lav) 50%,transparent),transparent),var(--bg)}
+.hero{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}}
+.dash{background:color-mix(in srgb,var(--card) 82%,transparent);border:1.5px solid var(--line);border-radius:36px;padding:clamp(18px,2.6vw,30px);box-shadow:0 30px 60px -30px rgba(40,70,55,.25)}
+.dash-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:18px}
+.dash-top b{font-size:26px;font-weight:800}
+.dgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px}
+@media(max-width:560px){.dgrid{grid-template-columns:minmax(0,1fr)}}
+.acts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.act{display:flex;flex-direction:column;gap:18px;align-items:flex-start;text-align:left;min-height:104px;font-weight:700;font-size:15px}
+.act i{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#fff}
+.act svg{width:18px;height:18px}
+.quote{margin-top:12px;background:var(--pink);color:var(--dark)}
+.quote p{font-weight:600;margin:6px 0 10px;font-size:16px}
+.ringbox{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center}
+.ring{width:min(190px,100%);aspect-ratio:1}
+.ring text{fill:var(--ink)}
+.stats3{display:grid;gap:8px;width:100%}
+.stats3 div{display:flex;justify-content:space-between;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:14px;padding:8px 12px;font-size:14px;color:var(--soft);text-align:left}
+.stats3 b{color:var(--ink);font-size:16px;text-align:right}
+
+/* learn */
+#learn{background:var(--card)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
+.tabp{display:none}.tabp.on{display:block}
+.cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:760px){.cols3{grid-template-columns:minmax(0,1fr)}}
+.cols3>div{border-radius:22px;padding:18px;color:var(--dark)}
+.cols3 ul{margin:.4em 0 0;padding-left:1.1em}
+.learn2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center;margin-top:48px}
+@media(max-width:860px){.learn2{grid-template-columns:minmax(0,1fr)}}
+#wheel{width:min(420px,100%);display:block;margin:auto}
+#wheel path{cursor:pointer;stroke:var(--card);stroke-width:3;transition:transform .2s;transform-origin:150px 150px}
+#wheel path:hover,#wheel path.on{transform:scale(1.04)}
+#wheel text{pointer-events:none;font-weight:700;font-size:14px;fill:#16161d}
+#wheel .mid{fill:var(--ink);font-size:16px}
+#emoInfo{background:var(--bg2);border-radius:28px;padding:24px}
+#emoInfo ul{padding-left:1.1em;margin:.3em 0 1em}
+
+/* check-in */
+#checkin{background:linear-gradient(180deg,var(--bg2),var(--bg))}
+.ck{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:900px){.ck{grid-template-columns:minmax(0,1fr)}}
+.q{margin-bottom:26px}
+.q>b{display:block;font-size:19px;margin-bottom:10px}
+.moods{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+@media(max-width:640px){.moods{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.mood{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 4px;border-radius:20px;border:2px solid transparent;background:var(--bg2);font-weight:700;font-size:15px}
+.mood svg{width:48px;height:48px}
+.mood[aria-pressed=true]{border-color:var(--ink);background:var(--card)}
+.ints{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.int{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);font-weight:800}
+.int[aria-pressed=true]{background:var(--dark);color:#fff;border-color:var(--dark)}
+.err{color:#c0264b;font-weight:700}
+:root[data-theme=dark] .err{color:#ff8fa8}
+.side{position:sticky;top:96px}
+.side ol{padding-left:1.2em;margin:.4em 0 1em}
+
+/* plan */
+#plan{background:var(--pink);color:var(--dark)}
+#plan .muted,#plan .small{color:#47554e}
+.planhead{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin-bottom:22px}
+.planhead svg{width:72px;height:72px;flex:none}
+.pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:860px){.pgrid{grid-template-columns:minmax(0,1fr)}}
+.pc{background:#fff;border-radius:26px;padding:22px;display:flex;flex-direction:column;gap:8px;color:var(--dark)}
+.pc .tag{align-self:flex-start;padding:4px 12px;border-radius:999px;font-weight:700;font-size:14px}
+.pc .btn{margin-top:auto;align-self:flex-start;background:var(--dark);color:#fff}
+.help{margin-top:18px;background:var(--sun);border-radius:26px;padding:20px 22px;color:var(--dark);border:2px solid var(--dark)}
+
+/* play */
+.play{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+@media(max-width:860px){.play{grid-template-columns:minmax(0,1fr)}}
+.game{border-radius:32px;padding:clamp(18px,2.4vw,28px);color:var(--dark);display:flex;flex-direction:column;gap:10px}
+.game .small{color:#47554e}
+.game .btn{background:var(--dark);color:#fff}
+.game .btn.alt{background:transparent;color:var(--dark);border-color:var(--dark)}
+.breathe{display:grid;place-items:center;height:260px}
+#orb{width:110px;height:110px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,var(--aqua) 55%,#7fafab);display:grid;place-items:center;font-weight:800;color:var(--dark);transition:transform 4s ease-in-out;box-shadow:0 0 0 18px rgba(255,255,255,.35),0 0 0 36px rgba(255,255,255,.18)}
+.qopt{display:grid;gap:8px}
+.qopt button{min-height:48px;border-radius:16px;border:1.5px solid var(--dark);background:#fff;font-weight:700;text-align:left;padding:8px 16px;color:var(--dark)}
+.qopt button.ok{background:#bdf0c9}.qopt button.no{background:#ffd0d6}
+#spinSvg{width:min(260px,100%);display:block;margin:6px auto}
+#spinG{transition:transform 3.2s cubic-bezier(.2,.8,.2,1);transform-origin:100px 100px}
+#spinSvg text{font-size:8.5px;font-weight:700;fill:#16161d}
+#mandala{width:min(300px,100%);display:block;margin:4px auto}
+#mandala [data-r]{cursor:pointer;stroke:#16161d;stroke-width:1.2;transition:fill .2s}
+.sw{width:44px;height:44px;border-radius:50%;border:2px solid rgba(22,22,29,.4)}
+.sw[aria-pressed=true]{border:3px solid #16161d;box-shadow:0 0 0 3px #fff inset}
+.ginp{display:grid;gap:8px}
+.ginp input{min-height:48px;border-radius:14px;border:1.5px solid var(--dark);padding:0 14px;font-size:16px;background:#fff;color:var(--dark)}
+.affirm{font-size:clamp(22px,2.4vw,28px);font-weight:800;line-height:1.2;margin:6px 0 10px}
+
+/* library */
+#library{background:var(--card)}
+.lib{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;margin-top:20px}
+.lc{border-radius:24px;padding:18px;text-align:left;border:1.5px solid rgba(22,22,29,.55);color:var(--dark);display:flex;flex-direction:column;gap:6px;min-height:170px}
+.lc b{font-size:19px}
+.lc span{font-size:15px}
+.lc em{font-style:normal;font-weight:700;font-size:14px;margin-top:auto}
+.filters{display:grid;gap:10px;margin-top:18px}
+.filters input{min-height:48px;border-radius:999px;border:1.5px solid var(--line);padding:0 20px;background:var(--bg);font-size:16px;max-width:420px;width:100%}
+
+/* tracker */
+.tgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+@media(max-width:900px){.tgrid{grid-template-columns:minmax(0,1fr)}}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:18px}
+.kpis div{border-radius:22px;padding:16px 18px;color:var(--dark)}
+.kpis b{display:block;font-size:clamp(26px,3vw,36px);font-weight:800;line-height:1.1}
+@media(max-width:520px){.kpis{grid-template-columns:minmax(0,1fr)}}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;text-align:center}
+.cal .dh{font-size:13px;font-weight:700;color:var(--soft)}
+.cal .d{aspect-ratio:1;border-radius:12px;display:grid;place-items:center;font-size:14px;font-weight:600;background:var(--bg2);color:var(--ink)}
+.cal .d.m{color:var(--dark);border:1.5px solid rgba(22,22,29,.5)}
+.cal .d.t{outline:2px solid var(--ink)}
+.bars{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;align-items:end;height:190px;margin-top:8px}
+.bars div{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;gap:6px;font-size:13px;color:var(--soft)}
+.bars i{display:block;width:100%;max-width:46px;border-radius:12px 12px 6px 6px;border:1.5px solid rgba(22,22,29,.5)}
+.bars i.e{border:1.5px dashed var(--line);height:6px}
+.log{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:8px}
+.log li{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:16px;background:var(--bg2);font-size:15px}
+.log svg{width:30px;height:30px;flex:none}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:14px;color:var(--soft);margin-top:12px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+
+/* journal */
+#journal{background:var(--bg2)}
+.jgrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:900px){.jgrid{grid-template-columns:minmax(0,1fr)}}
+textarea{width:100%;min-height:180px;border-radius:20px;border:1.5px solid var(--line);padding:16px;font-size:16px;background:var(--bg);resize:vertical}
+.entries{display:grid;gap:10px;max-height:460px;overflow:auto}
+.entry{background:var(--bg);border-radius:18px;padding:14px 16px;border:1px solid var(--line)}
+.entry p{white-space:pre-wrap;margin:.3em 0}
+.entry button{border:0;background:none;color:var(--soft);text-decoration:underline;padding:6px 0;min-height:32px}
+
+/* guides */
+.guides{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px}
+@media(max-width:900px){.guides{grid-template-columns:minmax(0,1fr)}}
+details{border-radius:24px;padding:18px 20px;color:var(--dark)}
+summary{cursor:pointer;font-weight:800;font-size:19px;min-height:32px}
+details ul{margin:.6em 0 0;padding-left:1.1em}
+details li{margin-bottom:.4em}
+
+/* support */
+#support{background:var(--dark);color:#eef0f7}
+#support .muted{color:#b9bdd0}
+.sgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(20px,4vw,48px)}
+@media(max-width:900px){.sgrid{grid-template-columns:minmax(0,1fr)}}
+.lines{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:520px){.lines{grid-template-columns:minmax(0,1fr)}}
+.lines div{border-radius:22px;padding:16px 18px;color:var(--dark)}
+.lines b{display:block;font-size:24px;font-weight:800}
+.lines a{font-weight:800;text-decoration:none}
+.signs li{margin-bottom:.5em}
+footer{background:var(--dark);color:#b9bdd0;border-top:1px solid #2e3246;padding:28px max(5vw,16px);font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between}
+
+/* modal */
+.modal{position:fixed;inset:0;z-index:50;background:rgba(10,10,20,.5);display:grid;place-items:center;padding:16px}
+.mbox{background:var(--card);color:var(--ink);border-radius:28px;padding:26px;width:min(560px,100%);max-height:90vh;overflow:auto}
+.mbox ol{padding-left:1.2em}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--dark);color:#fff;padding:12px 20px;border-radius:999px;font-weight:700;z-index:60;max-width:calc(100% - 32px)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}#orb,#spinG,#wheel path{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="bar">
+    <a class="logo" href="#home" aria-label="CalmCube home">
+      <svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3 35 11.5v17L20 37 5 28.5v-17z" fill="#c9d6dd" stroke="#16161d" stroke-width="2.2" stroke-linejoin="round"/><path d="M5 11.5 20 20l15-8.5M20 20v17" fill="none" stroke="#16161d" stroke-width="2.2" stroke-linejoin="round"/><path d="M20 3 35 11.5 20 20 5 11.5z" fill="#c5d8c9" stroke="#16161d" stroke-width="2.2" stroke-linejoin="round"/><path d="M20 20 35 11.5v17L20 37z" fill="#b5d6d3" stroke="#16161d" stroke-width="2.2" stroke-linejoin="round"/></svg>
+      CalmCube
+    </a>
+    <nav aria-label="Main">
+      <a href="#learn">Learn</a><a href="#checkin">Check-in</a><a href="#plan">Calm Plan</a><a href="#play">Play &amp; Relax</a><a href="#library">Activities</a><a href="#tracker">Mood Tracker</a><a href="#journal">Reflection</a><a href="#guides">Student Guides</a><a href="#support">Get Support</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section id="home" class="band">
+  <div class="wrap hero">
+    <div>
+      <p class="kick">A digital emotional wellness space for university students</p>
+      <h1>Your feelings matter. Take a moment for yourself.</h1>
+      <p class="lead">University life can be a lot. CalmCube helps you notice how you feel, pick a small activity that fits, and build calmer habits over time. It takes one minute to start, and nothing you enter leaves your device.</p>
+      <div class="row" style="margin-top:22px">
+        <a class="btn" href="#checkin">Check how you're feeling</a>
+        <a class="btn alt" href="#library">Explore activities</a>
+      </div>
+    </div>
+    <div class="dash" aria-label="Your CalmCube dashboard">
+      <div class="dash-top">
+        <div><b>Hi there,</b><div class="muted">How are you doing today?</div></div>
+        <a class="btn sm" href="#checkin">Check in</a>
+      </div>
+      <div class="dgrid">
+        <div>
+          <h3>Activities</h3>
+          <div class="acts" id="heroActs"></div>
+          <div class="tile quote">
+            <b>Self help</b>
+            <p id="heroAffirm"></p>
+            <button class="chip" id="heroAffirmBtn" style="background:#fff;color:#16161d">Another one</button>
+          </div>
+        </div>
+        <div class="ringbox">
+          <h3 style="margin:0">This week</h3>
+          <svg class="ring" viewBox="0 0 120 120" role="img" aria-labelledby="ringLbl">
+            <circle cx="60" cy="60" r="48" fill="none" stroke="var(--line)" stroke-width="14"/>
+            <circle id="ringArc" cx="60" cy="60" r="48" fill="none" stroke="#c5d8c9" stroke-width="14" stroke-linecap="round" stroke-dasharray="0 302" transform="rotate(-90 60 60)"/>
+            <text id="ringPct" x="60" y="62" text-anchor="middle" font-size="24" font-weight="800">0/7</text>
+            <text x="60" y="80" text-anchor="middle" font-size="9" id="ringLbl">days checked in</text>
+          </svg>
+          <div class="stats3">
+            <div>Last feeling<b id="stLast">None yet</b></div>
+            <div>Avg. intensity<b id="stAvg">–</b></div>
+            <div>Journal<b id="stJ">0</b></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="learn" class="band">
+  <div class="wrap">
+    <p class="kick">Understand your emotions</p>
+    <h2>Emotions are information, not instructions</h2>
+    <p class="lead">Every feeling tells you something about what you need. Learning to name it is the first step to handling it well.</p>
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <div id="tabPanels"></div>
+
+    <div class="learn2">
+      <div>
+        <svg id="wheel" viewBox="0 0 300 300" role="img" aria-label="Emotion wheel. Choose an emotion to learn about it."></svg>
+      </div>
+      <div id="emoInfo" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section id="checkin" class="band">
+  <div class="wrap">
+    <p class="kick">Mood check-in</p>
+    <h2>How are you feeling today?</h2>
+    <p class="lead">Four quick questions. Your answers build a Calm Plan and stay private on this device.</p>
+    <div class="ck" style="margin-top:24px">
+      <form class="card" id="ckForm" novalidate>
+        <div class="q"><b>1. Which feeling fits you best right now?</b><div class="moods" id="moodBtns"></div></div>
+        <div class="q"><b>2. How strong is this feeling?</b>
+          <div class="ints" id="intBtns"></div>
+          <p class="small" style="margin-top:6px">1 = very mild, 5 = very strong</p></div>
+        <div class="q"><b>3. What might be behind it?</b><div class="row" id="causeBtns"></div></div>
+        <div class="q"><b>4. What do you need most right now?</b><div class="row" id="needBtns"></div></div>
+        <p class="err hidden" id="ckErr">Please answer questions 1, 2 and 4 so we can suggest the right activities.</p>
+        <button class="btn" type="submit">See my Calm Plan</button>
+      </form>
+      <aside class="card side">
+        <h3>How it works</h3>
+        <ol>
+          <li>Pick the feeling that is closest, even if it isn't exact.</li>
+          <li>CalmCube matches your feeling and your need to short activities.</li>
+          <li>Each check-in is added to your Mood Tracker so you can spot patterns.</li>
+        </ol>
+        <p class="small">This is a self-care tool, not a diagnosis. If you are struggling a lot, please talk to someone. See <a href="#support">Get Support</a>.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section id="plan" class="band" aria-live="polite">
+  <div class="wrap" id="planBox"></div>
+</section>
+
+<section id="play" class="band">
+  <div class="wrap">
+    <p class="kick">Play &amp; relax</p>
+    <h2>Small games for a calmer mind</h2>
+    <p class="lead">Short, low-effort activities you can do between lectures.</p>
+    <div class="play" style="margin-top:24px">
+      <div class="game" style="background:var(--aqua)" id="g-breathe">
+        <h3>Breathe with Me</h3>
+        <p class="small">Follow the circle: breathe in for 4, hold for 4, breathe out for 6.</p>
+        <div class="breathe"><div id="orb">Ready</div></div>
+        <div class="row"><button class="btn" id="brStart">Start breathing</button><span class="small" id="brCount">0 breaths</span></div>
+      </div>
+      <div class="game" style="background:var(--pink)" id="g-quiz">
+        <h3>Name That Feeling</h3>
+        <p class="small" id="qzProg"></p>
+        <p style="font-weight:700;font-size:19px" id="qzText"></p>
+        <div class="qopt" id="qzOpts"></div>
+        <p class="small" id="qzTip" aria-live="polite"></p>
+        <div class="row"><button class="btn hidden" id="qzNext">Next</button></div>
+      </div>
+      <div class="game" style="background:var(--sun)" id="g-spin">
+        <h3>Spin Your Self-Care</h3>
+        <p class="small">Not sure what to do? Let the wheel pick a two-minute activity.</p>
+        <svg id="spinSvg" viewBox="0 0 200 212" role="img" aria-label="Self-care wheel"><g id="spinG"></g><path d="M92 0h16l-8 16z" fill="#16161d"/><circle cx="100" cy="100" r="12" fill="#16161d"/></svg>
+        <p style="font-weight:800;font-size:19px;min-height:1.6em" id="spinRes" aria-live="polite"></p>
+        <div class="row"><button class="btn" id="spinBtn">Spin the wheel</button></div>
+      </div>
+      <div class="game" style="background:var(--lav)" id="g-gratitude">
+        <h3>Gratitude Challenge</h3>
+        <p class="small">Write three small things that went okay today. Small counts: a good coffee, a kind message, finishing one page.</p>
+        <form class="ginp" id="gForm">
+          <input id="g1" aria-label="Good thing 1" placeholder="1. Something that made me smile">
+          <input id="g2" aria-label="Good thing 2" placeholder="2. Someone I'm thankful for">
+          <input id="g3" aria-label="Good thing 3" placeholder="3. Something I did well">
+          <div class="row"><button class="btn" type="submit">Save my three</button><span class="small" id="gCount"></span></div>
+        </form>
+      </div>
+      <div class="game" style="background:var(--mist)" id="g-colour">
+        <h3>Colour Your Calm</h3>
+        <p class="small">Pick a colour, then tap the shapes to fill them in. Slow, mindful colouring helps quieten busy thoughts.</p>
+        <div class="row" id="swatches" role="group" aria-label="Colours"></div>
+        <svg id="mandala" viewBox="0 0 240 240" role="img" aria-label="Pattern to colour"></svg>
+        <div class="row"><button class="btn" id="colReset">Start again</button><button class="btn alt" id="colRand">Surprise me</button></div>
+      </div>
+      <div class="game" style="background:var(--aqua)" id="g-wquiz">
+        <h3>Emotional Wellness Quiz</h3>
+        <p class="small" id="wqProg"></p>
+        <p style="font-weight:700;font-size:19px" id="wqText"></p>
+        <div class="qopt" id="wqOpts"></div>
+        <p class="small" id="wqTip" aria-live="polite"></p>
+        <div class="row"><button class="btn hidden" id="wqNext">Next</button></div>
+      </div>
+      <div class="game" style="background:var(--coral);grid-column:1/-1" id="g-affirm">
+        <h3>Daily affirmation</h3>
+        <p class="affirm" id="affText"></p>
+        <div class="row"><button class="btn" id="affBtn">Show another</button><button class="btn alt" id="affCopy">Copy</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="library" class="band">
+  <div class="wrap">
+    <p class="kick">Activity library</p>
+    <h2>Find an activity that fits your moment</h2>
+    <p class="lead">Filter by how you feel and how much time you have.</p>
+    <div class="filters">
+      <input type="search" id="libSearch" placeholder="Search activities, e.g. breathing, walk" aria-label="Search activities">
+      <div class="row" id="libMood"></div>
+      <div class="row" id="libTime"></div>
+    </div>
+    <div class="lib" id="libGrid"></div>
+    <p class="small hidden" id="libNone">No activity matches. Try another filter.</p>
+  </div>
+</section>
+
+<section id="tracker" class="band">
+  <div class="wrap">
+    <p class="kick">Mood tracker</p>
+    <h2 id="trTitle">Your feelings over time</h2>
+    <p class="lead">Every check-in is saved here, only in this browser. Look for patterns, such as which days feel heavier.</p>
+    <div class="kpis" style="margin-top:22px">
+      <div style="background:var(--pink)">Check-ins this week<b id="kWeek">0</b></div>
+      <div style="background:var(--aqua)">Most common feeling<b id="kTop">–</b></div>
+      <div style="background:var(--sun)">Average intensity<b id="kAvg">–</b></div>
+    </div>
+    <div class="tgrid">
+      <div class="card">
+        <div class="row" style="justify-content:space-between"><h3 id="calTitle" style="margin:0"></h3><div class="row"><button class="chip" id="calPrev" aria-label="Previous month">Prev</button><button class="chip" id="calNext" aria-label="Next month">Next</button></div></div>
+        <div class="cal" id="cal" style="margin-top:14px"></div>
+        <div class="legend" id="legend"></div>
+      </div>
+      <div class="card">
+        <h3>Last 7 days</h3>
+        <p class="small">Bar height shows intensity of the last check-in each day; colour shows the feeling.</p>
+        <div class="bars" id="bars"></div>
+        <h3 style="margin-top:22px">Recent check-ins</h3>
+        <ul class="log" id="log"></ul>
+      </div>
+    </div>
+    <div class="row" style="margin-top:18px">
+      <button class="btn sm" id="sampleBtn">Load a sample week</button>
+      <button class="btn sm alt" id="clearBtn">Clear all my data</button>
+      <span class="small" id="sampleNote"></span>
+    </div>
+  </div>
+</section>
+
+<section id="journal" class="band">
+  <div class="wrap">
+    <p class="kick">My reflection</p>
+    <h2>Write it down, let it settle</h2>
+    <p class="lead">Pick a prompt or write freely. No name or email needed; entries stay on this device.</p>
+    <div class="jgrid" style="margin-top:22px">
+      <form class="card" id="jForm">
+        <div class="row" id="jPrompts" style="margin-bottom:14px"></div>
+        <label for="jText" style="font-weight:700;display:block;margin-bottom:8px" id="jLabel">Write freely</label>
+        <textarea id="jText" placeholder="Start typing…"></textarea>
+        <div class="row" style="margin-top:12px"><button class="btn" type="submit">Save entry</button><span class="small" id="jMsg" aria-live="polite"></span></div>
+      </form>
+      <div class="card">
+        <h3>Past entries</h3>
+        <div class="entries" id="jList"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="guides" class="band">
+  <div class="wrap">
+    <p class="kick">Student guides</p>
+    <h2>Practical help for common university pressures</h2>
+    <div class="guides" id="guideList"></div>
+  </div>
+</section>
+
+<section id="support" class="band">
+  <div class="wrap sgrid">
+    <div>
+      <p class="kick" style="color:#b9bdd0">Need more support?</p>
+      <h2>You don't have to handle it alone</h2>
+      <p class="muted">CalmCube is for everyday self-care. It cannot replace a counsellor, doctor or someone you trust. Reach out if:</p>
+      <ul class="signs">
+        <li>Low, anxious or numb feelings last most days for two weeks or more.</li>
+        <li>Your sleep, eating, classes or friendships are clearly affected.</li>
+        <li>You are using alcohol, drugs or other risky habits to cope.</li>
+        <li><b>You have thoughts of harming yourself. Please contact someone now.</b></li>
+      </ul>
+      <p class="muted">Talking to a friend, family member, lecturer or your campus counselling unit is a strong first step.</p>
+    </div>
+    <div>
+      <h3>Helplines (Malaysia)</h3>
+      <div class="lines">
+        <div style="background:var(--coral)">Emergency<b><a href="tel:999">999</a></b>Police, ambulance and fire</div>
+        <div style="background:var(--aqua)">Befrienders KL<b><a href="tel:+60376272929">03-7627 2929</a></b>24-hour emotional support</div>
+        <div style="background:var(--lav)">Talian HEAL<b><a href="tel:15555">15555</a></b>Ministry of Health mental health support line</div>
+        <div style="background:var(--sun)">Talian Kasih<b><a href="tel:15999">15999</a></b>24-hour support line</div>
+        <div style="background:var(--pink);grid-column:1/-1">Campus counselling unit<b>Phone: ____________</b>Location and hours: ____________</div>
+      </div>
+      <p class="small" style="color:#b9bdd0;margin-top:10px">Check numbers and opening hours before relying on them; services can change.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span><b style="color:#fff">CalmCube</b> · Check in. Find your calm. Take your next step.</span>
+    <span>A student wellness project. Not a medical service. Your data stays in your browser.</span>
+  </div>
+</footer>
+
+<div class="modal hidden" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="mbox"><h3 id="mTitle"></h3><div id="mBody"></div><div class="row" id="mBtns" style="margin-top:16px"></div></div>
+</div>
+<div class="toast hidden" id="toast" role="status"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safe=(name,fn)=>{try{fn()}catch(e){console.error('CalmCube: '+name+' failed',e)}};
+const pad=n=>String(n).padStart(2,'0');
+const dk=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const fmt=t=>new Date(t).toLocaleDateString('en-GB',{day:'numeric',month:'short'})+', '+new Date(t).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- storage ---------- */
+const KEY='calmcube-v1';
+let db={log:[],journal:[],grat:[]};
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s)db=Object.assign(db,s)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){toast('Could not save on this browser')}};
+
+let tt;
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.remove('hidden');clearTimeout(tt);tt=setTimeout(()=>t.classList.add('hidden'),2600)}
+function modal(title,html,btns){$('#mTitle').textContent=title;$('#mBody').innerHTML=html;
+  $('#mBtns').innerHTML=btns.map((b,i)=>`<button class="btn sm ${b.alt?'alt':''}" data-i="${i}">${b.label}</button>`).join('');
+  $('#mBtns').querySelectorAll('button').forEach(el=>el.onclick=()=>{closeM();btns[el.dataset.i].fn&&btns[el.dataset.i].fn()});
+  $('#modal').classList.remove('hidden');$('#mBtns button').focus()}
+function closeM(){$('#modal').classList.add('hidden')}
+$('#modal').addEventListener('click',e=>{if(e.target.id==='modal')closeM()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeM()});
+
+/* ---------- data ---------- */
+const MOODS={
+ happy:{n:'Happy',c:'#ead7b5',msg:'Lovely. Let’s help this feeling last.',sub:'Good moments are worth noticing. Savouring them builds resilience for harder days.'},
+ anxious:{n:'Anxious',c:'#b5d6d3',msg:'Let’s take things slowly.',sub:'Anxiety speeds everything up. Slowing your breath and coming back to the present can help.'},
+ sad:{n:'Sad',c:'#c9d6dd',msg:'It’s okay to feel low. Be gentle with yourself today.',sub:'Sadness often asks for comfort and connection, not for fixing everything at once.'},
+ frustrated:{n:'Frustrated',c:'#e5c4ae',msg:'That sounds hard. Let’s give the feeling somewhere to go.',sub:'Frustration carries energy. A pause first, then movement or words, helps it pass safely.'},
+ exhausted:{n:'Exhausted',c:'#dad6cc',msg:'Your body is asking for rest.',sub:'Tiredness makes everything feel heavier. A real break is productive, not lazy.'},
+ overwhelmed:{n:'Overwhelmed',c:'#c5d8c9',msg:'One thing at a time is enough.',sub:'When everything feels urgent, getting it out of your head and choosing one small step helps.'}
+};
+const MK=Object.keys(MOODS);
+const NEEDS={relax:'I need to relax',motivation:'I need motivation',organise:'I need to organise my thoughts',talk:'I need someone to talk to',break:'I just need a break'};
+const CAUSES=['Studies and exams','Friends or relationships','Family','Health or sleep','Money','Not sure'];
+
+function face(m){
+ const c=MOODS[m].c,e='#16161d';
+ const eyes={happy:'<circle cx="8.5" cy="10" r="1.3"/><circle cx="15.5" cy="10" r="1.3"/>',
+  anxious:'<circle cx="8.5" cy="10" r="1.7"/><circle cx="15.5" cy="10" r="1.7"/>',
+  sad:'<circle cx="8.5" cy="10.5" r="1.2"/><circle cx="15.5" cy="10.5" r="1.2"/>',
+  frustrated:'<circle cx="8.5" cy="11" r="1.2"/><circle cx="15.5" cy="11" r="1.2"/><path d="M6.5 7.5l3.5 1.6M17.5 7.5 14 9.1" stroke="'+e+'" stroke-width="1.4" stroke-linecap="round"/>',
+  exhausted:'<path d="M7 10.5h3M14 10.5h3" stroke="'+e+'" stroke-width="1.4" stroke-linecap="round"/>',
+  overwhelmed:'<path d="M7.3 8.8l2.4 2.4M9.7 8.8l-2.4 2.4M14.3 8.8l2.4 2.4M16.7 8.8l-2.4 2.4" stroke="'+e+'" stroke-width="1.3" stroke-linecap="round"/>'}[m];
+ const mouth={happy:'M8 14.5q4 4 8 0',anxious:'M8 16q1-1.2 2 0t2 0 2 0 2 0',sad:'M8.5 17q3.5-3 7 0',frustrated:'M9 16h6',exhausted:'M11 15.5a1 1 0 1 0 2 0a1 1 0 1 0-2 0',overwhelmed:'M8 16q2-2 4 0t4 0'}[m];
+ return `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="${c}" stroke="${e}" stroke-width="1"/><g fill="${e}">${eyes}</g><path d="${mouth}" fill="none" stroke="${e}" stroke-width="1.4" stroke-linecap="round"/></svg>`;
+}
+
+const ACTS=[
+ {id:'breathe',n:'Breathe with Me',m:3,c:'#b5d6d3',moods:['anxious','overwhelmed','frustrated'],needs:['relax','break'],d:'An animated circle guides slow 4-4-6 breathing.',steps:['Sit comfortably and drop your shoulders.','Breathe in through your nose for 4 seconds.','Hold gently for 4 seconds.','Breathe out slowly through your mouth for 6 seconds.','Repeat 5 to 8 times.'],go:'g-breathe'},
+ {id:'ground',n:'5-4-3-2-1 grounding',m:5,c:'#c9d6dd',moods:['anxious','overwhelmed'],needs:['relax','organise'],d:'Use your five senses to come back to the present.',steps:['Name 5 things you can see.','Name 4 things you can feel, such as your feet on the floor.','Name 3 things you can hear.','Name 2 things you can smell.','Name 1 thing you can taste.']},
+ {id:'dump',n:'Brain dump',m:5,c:'#c5d8c9',moods:['overwhelmed','anxious'],needs:['organise'],d:'Empty every worry and task onto the page.',steps:['Set a timer for 5 minutes.','Write down everything on your mind, without sorting it.','Circle what you can act on this week.','Cross out what is outside your control.','Pick one circled item for today.'],go:'journal'},
+ {id:'onetask',n:'One small task',m:10,c:'#ead7b5',moods:['overwhelmed','exhausted','sad'],needs:['motivation','organise'],d:'Shrink a big job into a 10-minute first step.',steps:['Choose the task you are avoiding.','Ask: what is the smallest first step? (open the file, write the title)','Do only that for 10 minutes.','Stop or continue; either is fine.','Notice that you started.']},
+ {id:'grat',n:'Three good things',m:5,c:'#c9d6dd',moods:['sad','happy'],needs:['motivation','relax'],d:'Notice three things that went okay today.',steps:['Think back over your day.','Write three things that went okay, however small.','For one of them, note why it happened.'],go:'g-gratitude'},
+ {id:'stop',n:'Pause and reset (STOP)',m:2,c:'#e5c4ae',moods:['frustrated','anxious'],needs:['relax','break'],d:'A two-minute pause before you react.',steps:['Stop what you are doing.','Take one slow breath.','Observe: what am I feeling, and where in my body?','Proceed with one calm, chosen action.']},
+ {id:'stretch',n:'Gentle desk stretch',m:5,c:'#b5d6d3',moods:['exhausted','frustrated','anxious'],needs:['break','relax'],d:'Release tension in your neck, shoulders and back.',steps:['Roll your shoulders back 5 times.','Tilt your head to each side for 10 seconds.','Interlace your fingers and stretch your arms up.','Twist gently left and right while seated.','Stand and shake out your hands.']},
+ {id:'screen',n:'Screen-free break',m:10,c:'#dad6cc',moods:['exhausted','overwhelmed'],needs:['break','relax'],d:'Ten minutes away from every screen.',steps:['Put your phone face down or in another room.','Look out of a window or at something far away.','Drink a glass of water.','Close your eyes for a minute before going back.']},
+ {id:'walk',n:'Ten-minute walk',m:10,c:'#ead7b5',moods:['sad','frustrated','exhausted'],needs:['motivation','break'],d:'Gentle movement lifts energy and mood.',steps:['Step outside or walk along a corridor.','Walk at a comfortable pace.','Notice three things you have not noticed before.','Return and drink some water.']},
+ {id:'reach',n:'Message someone you trust',m:5,c:'#c5d8c9',moods:['sad','anxious','overwhelmed','frustrated'],needs:['talk'],d:'A short message can make a heavy day lighter.',steps:['Think of one person who usually makes you feel okay.','Send a simple message, such as “Hey, rough day. Free to talk later?”','If no one comes to mind, contact your campus counselling unit.'],go:'support'},
+ {id:'write',n:'Write it out',m:10,c:'#c9d6dd',moods:['sad','frustrated','happy','anxious'],needs:['organise','talk'],d:'Put the feeling into words in your private journal.',steps:['Open My Reflection.','Choose a prompt or write freely.','Write without editing for 10 minutes.'],go:'journal'},
+ {id:'kind',n:'Kind words to yourself',m:2,c:'#e5c4ae',moods:['sad','anxious','overwhelmed'],needs:['motivation','relax'],d:'Talk to yourself like you would to a friend.',steps:['Notice a harsh thought, such as “I’m so behind.”','Ask: what would I say to a friend thinking this?','Say or write that kinder sentence to yourself.'],go:'g-affirm'},
+ {id:'quiz',n:'Name that feeling',m:5,c:'#c5d8c9',moods:['frustrated','happy','sad','overwhelmed'],needs:['organise'],d:'A quick quiz to sharpen your emotional vocabulary.',steps:['Read each everyday situation.','Choose the feeling that fits best.','Read the tip after each answer.'],go:'g-quiz'},
+ {id:'savour',n:'Savour the moment',m:3,c:'#ead7b5',moods:['happy'],needs:['relax','break'],d:'Make a good feeling last a little longer.',steps:['Pause and notice what feels good right now.','Name the feeling out loud or in writing.','Share it with someone, or note it in your journal.']},
+ {id:'sprint',n:'25-minute focus sprint',m:25,c:'#b5d6d3',moods:['happy','overwhelmed','exhausted'],needs:['motivation','organise'],d:'Use good energy for one focused block of work.',steps:['Choose one task and close other tabs.','Set a 25-minute timer.','Work only on that task.','Take a 5-minute break when it ends.']},
+ {id:'colour',n:'Colour Your Calm',m:10,c:'#dad6cc',moods:['anxious','overwhelmed','sad','frustrated'],needs:['relax','break'],d:'Slow, mindful colouring to quieten busy thoughts.',steps:['Choose a colour you like.','Tap each shape slowly, one at a time.','Notice the colours and shapes instead of your worries.','Stop whenever you feel calmer.'],go:'g-colour'},
+ {id:'wquiz',n:'Emotional Wellness Quiz',m:5,c:'#b5d6d3',moods:['happy','exhausted'],needs:['motivation','organise'],d:'Eight quick questions about looking after your emotional health.',steps:['Read each question.','Choose the answer you think is best.','Read the short explanation after each answer.'],go:'g-wquiz'},
+ {id:'music',n:'Three-song break',m:10,c:'#dad6cc',moods:['sad','exhausted','happy','frustrated'],needs:['break','relax','motivation'],d:'Let music shift your mood for ten minutes.',steps:['Pick three songs that match how you want to feel.','Listen without doing anything else.','Notice how your body feels after.']}
+];
+
+const AFF=['You don’t have to figure everything out today.','Progress doesn’t have to be perfect to be meaningful.','Resting is part of working, not the opposite of it.','One hard day is not a hard life.','You are allowed to ask for help.','Your worth is not your grade.','Small steps still move you forward.','It’s okay to not feel okay.','You have handled difficult things before.','Breathe. This moment will pass.','Doing your best looks different every day.','Being kind to yourself is a skill you can practise.'];
+
+/* ---------- hero ---------- */
+let affI=new Date().getDate()%AFF.length;
+function showAff(){$('#heroAffirm').textContent='“'+AFF[affI]+'”';$('#affText').textContent=AFF[affI]}
+safe('hero',()=>{
+ const ic={wind:'<path d="M3 8h10a3 3 0 1 0-3-3M3 12h15a3 3 0 1 1-3 3M3 16h7" fill="none" stroke="#16161d" stroke-width="2" stroke-linecap="round"/>',
+  book:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 21V5M8 7h7" fill="none" stroke="#16161d" stroke-width="2" stroke-linejoin="round"/>',
+  leaf:'<path d="M5 19C5 9 11 4 20 4c0 9-5 15-15 15zM5 19l8-8" fill="none" stroke="#16161d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
+  star:'<path d="M12 3l2.2 6.2L20 12l-5.8 2.8L12 21l-2.2-6.2L4 12l5.8-2.8z" fill="none" stroke="#16161d" stroke-width="2" stroke-linejoin="round"/>'};
+ const tiles=[['Breathe','wind','#c5d8c9','g-breathe'],['Journal','book','#c9d6dd','journal'],['Grounding','leaf','#b5d6d3','library'],['Gratitude','star','#ead7b5','g-gratitude']];
+ $('#heroActs').innerHTML=tiles.map(t=>`<button class="tile act" style="background:${t[2]}" data-go="${t[3]}"><i><svg viewBox="0 0 24 24" aria-hidden="true">${ic[t[1]]}</svg></i>${t[0]}</button>`).join('');
+ $('#heroActs').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go)});
+ $('#heroAffirmBtn').onclick=()=>{affI=(affI+1)%AFF.length;showAff()};
+ showAff();
+});
+function go(id){const el=document.getElementById(id);if(el){el.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})}}
+
+/* ---------- learn ---------- */
+safe('tabs',()=>{
+ const T=[
+  ['What is emotional wellness?',`<div class="cols3"><div style="background:var(--aqua)"><h3>Noticing</h3>Recognising what you feel and naming it, instead of ignoring it or being swept away by it.</div><div style="background:var(--pink)"><h3>Accepting</h3>Understanding that every emotion, even an unpleasant one, is normal and temporary.</div><div style="background:var(--sun)"><h3>Responding</h3>Choosing healthy ways to cope, rest, connect and ask for help when you need it.</div></div>`],
+  ['Why it matters for students',`<div class="cols3"><div style="background:var(--lav)"><h3>Focus and memory</h3>Ongoing stress makes it harder to concentrate, remember and learn. A calmer mind studies better.</div><div style="background:var(--coral)"><h3>Sleep and energy</h3>Worry and late nights feed each other. Looking after your feelings protects your sleep.</div><div style="background:var(--aqua)"><h3>Relationships</h3>Understanding your own emotions makes it easier to handle group work, friendships and conflict.</div></div>`],
+  ['Signs of stress',`<div class="cols3"><div style="background:var(--pink)"><h3>Feelings</h3><ul><li>Irritable or on edge</li><li>Constant worry</li><li>Feeling low or numb</li></ul></div><div style="background:var(--sun)"><h3>Body</h3><ul><li>Headaches, tight shoulders</li><li>Trouble sleeping</li><li>Changes in appetite</li></ul></div><div style="background:var(--lav)"><h3>Behaviour</h3><ul><li>Avoiding classes or people</li><li>Procrastinating more</li><li>More screen time to escape</li></ul></div></div>`],
+  ['Healthy coping',`<div class="cols3"><div style="background:var(--aqua)"><h3>Calm the body</h3><ul><li>Slow breathing</li><li>Movement and stretching</li><li>Regular sleep</li></ul></div><div style="background:var(--pink)"><h3>Sort the mind</h3><ul><li>Write it down</li><li>Break tasks into steps</li><li>Kind self-talk</li></ul></div><div style="background:var(--sun)"><h3>Connect</h3><ul><li>Talk to a friend</li><li>Join a club or study group</li><li>See a counsellor if it persists</li></ul></div></div>`]];
+ $('#tabs').innerHTML=T.map((t,i)=>`<button class="chip" role="tab" id="tab${i}" aria-pressed="${i==0}" aria-selected="${i==0}" aria-controls="tp${i}">${t[0]}</button>`).join('');
+ $('#tabPanels').innerHTML=T.map((t,i)=>`<div class="tabp ${i==0?'on':''}" role="tabpanel" id="tp${i}" aria-labelledby="tab${i}">${t[1]}</div>`).join('');
+ $('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=b.id.slice(3);
+  document.querySelectorAll('#tabs button').forEach(x=>{const on=x===b;x.setAttribute('aria-pressed',on);x.setAttribute('aria-selected',on)});
+  document.querySelectorAll('.tabp').forEach(p=>p.classList.toggle('on',p.id==='tp'+i))});
+});
+
+const EMO={
+ happy:{mean:'Things feel good, safe or meaningful right now.',body:'Light body, relaxed face, more energy.',do:['Savour it: pause and notice what caused it.','Share it with someone.','Write it down so you can remember it on harder days.']},
+ anxious:{mean:'Your mind is preparing for a possible threat, such as an exam or presentation.',body:'Fast heartbeat, tight chest, restless thoughts.',do:['Slow your breathing, especially the out-breath.','Ground yourself with the 5-4-3-2-1 exercise.','Separate what you can control from what you can’t.']},
+ sad:{mean:'Something mattered to you, and you feel a loss or disappointment.',body:'Heavy body, low energy, wanting to withdraw.',do:['Let yourself feel it; it is not weakness.','Reach out to someone you trust.','Do one small, kind thing for yourself.']},
+ frustrated:{mean:'Something is blocking a goal or feels unfair.',body:'Hot face, clenched jaw, tense muscles.',do:['Pause before you reply or react.','Move: walk, stretch or shake out tension.','Put it into words once you have cooled down.']},
+ exhausted:{mean:'Your energy is used up, physically, mentally or both.',body:'Heavy eyes, slow thinking, low motivation.',do:['Take a proper screen-free break.','Protect your next night of sleep.','Lower the bar today: do the minimum that matters.']},
+ overwhelmed:{mean:'There is more to handle than feels possible right now.',body:'Racing thoughts, freezing, not knowing where to start.',do:['Do a brain dump to get it out of your head.','Pick one small task and start there.','Ask for help or an extension if you need it.']}
+};
+function showEmo(k){const e=EMO[k],m=MOODS[k];
+ document.querySelectorAll('#wheel path').forEach(p=>p.classList.toggle('on',p.dataset.k===k));
+ $('#emoInfo').innerHTML=`<div class="row" style="gap:14px;margin-bottom:10px"><span style="width:56px;display:block">${face(k)}</span><h3 style="margin:0;font-size:28px">${m.n}</h3></div>
+ <p><b>What it may mean:</b> ${e.mean}</p><p><b>How it can feel in your body:</b> ${e.body}</p><b>Healthy ways to respond:</b><ul>${e.do.map(x=>`<li>${x}</li>`).join('')}</ul>
+ <button class="btn sm" id="emoGo">Check in with this feeling</button>`;
+ $('#emoGo').onclick=()=>{pick('mood',k);go('checkin')}}
+safe('wheel',()=>{
+ const R=140,r=58,cx=150,cy=150,n=MK.length;
+ const pt=(a,rad)=>[cx+rad*Math.cos(a),cy+rad*Math.sin(a)];
+ $('#wheel').innerHTML=MK.map((k,i)=>{const a0=-Math.PI/2+i*2*Math.PI/n+0.01,a1=a0+2*Math.PI/n-0.02,am=(a0+a1)/2;
+  const [x0,y0]=pt(a0,R),[x1,y1]=pt(a1,R),[x2,y2]=pt(a1,r),[x3,y3]=pt(a0,r),[tx,ty]=pt(am,(R+r)/2);
+  return `<path data-k="${k}" tabindex="0" role="button" aria-label="${MOODS[k].n}" fill="${MOODS[k].c}" d="M${x0} ${y0}A${R} ${R} 0 0 1 ${x1} ${y1}L${x2} ${y2}A${r} ${r} 0 0 0 ${x3} ${y3}Z"/><text x="${tx}" y="${ty+5}" text-anchor="middle">${MOODS[k].n}</text>`}).join('')+
+  `<text class="mid" x="150" y="146" text-anchor="middle" font-weight="800">How do</text><text class="mid" x="150" y="166" text-anchor="middle" font-weight="800">you feel?</text>`;
+ $('#wheel').addEventListener('click',e=>{const p=e.target.closest('path');if(p)showEmo(p.dataset.k)});
+ $('#wheel').addEventListener('keydown',e=>{const p=e.target.closest('path');if(p&&(e.key==='Enter'||e.key===' ')){e.preventDefault();showEmo(p.dataset.k)}});
+ showEmo('anxious');
+});
+
+/* ---------- check-in ---------- */
+const sel={mood:null,int:null,cause:null,need:null};
+function pick(kind,v){sel[kind]=v;document.querySelectorAll(`[data-${kind}]`).forEach(b=>b.setAttribute('aria-pressed',b.dataset[kind]===String(v)))}
+safe('checkin',()=>{
+ $('#moodBtns').innerHTML=MK.map(k=>`<button type="button" class="mood" data-mood="${k}" aria-pressed="false">${face(k)}${MOODS[k].n}</button>`).join('');
+ $('#intBtns').innerHTML=[1,2,3,4,5].map(i=>`<button type="button" class="int" data-int="${i}" aria-pressed="false" aria-label="Intensity ${i}">${i}</button>`).join('');
+ $('#causeBtns').innerHTML=CAUSES.map(c=>`<button type="button" class="chip" data-cause="${c}" aria-pressed="false">${c}</button>`).join('');
+ $('#needBtns').innerHTML=Object.entries(NEEDS).map(([k,v])=>`<button type="button" class="chip" data-need="${k}" aria-pressed="false">${v}</button>`).join('');
+ $('#ckForm').addEventListener('click',e=>{const b=e.target.closest('button[type=button]');if(!b)return;
+  for(const k of ['mood','int','cause','need'])if(b.dataset[k]!==undefined)pick(k,k==='int'?Number(b.dataset[k]):b.dataset[k])});
+ $('#ckForm').addEventListener('submit',e=>{e.preventDefault();
+  if(!sel.mood||!sel.int||!sel.need){$('#ckErr').classList.remove('hidden');return}
+  $('#ckErr').classList.add('hidden');
+  const entry={t:Date.now(),mood:sel.mood,int:sel.int,cause:sel.cause||'Not sure',need:sel.need};
+  db.log.push(entry);save();renderPlan(entry,false);refreshAll();go('plan');toast('Check-in saved');
+ });
+});
+
+function planFor(e){return ACTS.map(a=>({a,s:(a.moods.includes(e.mood)?2:0)+(a.needs.includes(e.need)?1.5:0)-(a.moods.indexOf(e.mood)*.1)}))
+ .filter(x=>x.s>=2).sort((x,y)=>y.s-x.s||x.a.m-y.a.m).slice(0,3).map(x=>x.a)}
+function renderPlan(e,example){
+ const m=MOODS[e.mood],list=planFor(e),neg=e.mood!=='happy';
+ const urgent=e.need==='talk'||(neg&&e.int>=4);
+ $('#planBox').innerHTML=`<p class="kick" style="color:#47554e">Your Calm Plan${example?' (example)':''}</p>
+ <div class="planhead">${face(e.mood)}<div><h2 style="margin:0">${m.msg}</h2><p class="muted" style="margin:.3em 0 0">You selected <b>${m.n}</b> · intensity ${e.int}/5 · ${esc(e.cause)} · “${NEEDS[e.need]}”</p></div></div>
+ <p style="max-width:62ch">${m.sub}</p>
+ <div class="pgrid">${list.map(a=>`<div class="pc"><span class="tag" style="background:${a.c}">${a.m} min</span><h3 style="margin:0">${a.n}</h3><p style="margin:0">${a.d}</p><button class="btn sm" data-act="${a.id}">Start</button></div>`).join('')}</div>
+ ${urgent?`<div class="help"><h3>Talking to someone can help</h3><p style="margin:0">You chose a strong feeling or said you need someone to talk to. A friend, family member or your campus counsellor can help you carry this. <a href="#support"><b>See support options</b></a>.</p></div>`:''}
+ <p class="small" style="margin-top:16px">${example?'This is an example plan. Complete the check-in above to get your own. ':''}CalmCube suggestions are for self-care, not a clinical assessment.</p>`;
+}
+$('#planBox').addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b)openAct(b.dataset.act)});
+
+function openAct(id){const a=ACTS.find(x=>x.id===id);if(!a)return;
+ modal(a.n,`<p class="muted">${a.m} minutes · good for ${a.moods.map(k=>MOODS[k].n.toLowerCase()).join(', ')}</p><ol>${a.steps.map(s=>`<li>${s}</li>`).join('')}</ol>`,
+  a.go?[{label:'Open activity',fn:()=>go(a.go)},{label:'Close',alt:1}]:[{label:'Done',fn:()=>toast('Nice work. Well done for taking a moment.')}])}
+
+/* ---------- breathing ---------- */
+safe('breathe',()=>{
+ let on=false,timer=null,count=0;const orb=$('#orb');
+ const phases=[['Breathe in',4000,1.7],['Hold',4000,1.7],['Breathe out',6000,1]];
+ function step(i){if(!on)return;const [txt,ms,sc]=phases[i];orb.textContent=txt;orb.style.transitionDuration=ms+'ms';if(!reduce)orb.style.transform=`scale(${sc})`;
+  let left=ms/1000;orb.textContent=txt+' '+left;const iv=setInterval(()=>{left--;if(left>0&&on)orb.textContent=txt+' '+left},1000);
+  timer=setTimeout(()=>{clearInterval(iv);if(i===2){count++;$('#brCount').textContent=count+(count===1?' breath':' breaths')}step((i+1)%3)},ms)}
+ $('#brStart').onclick=()=>{on=!on;$('#brStart').textContent=on?'Stop':'Start breathing';
+  if(on)step(0);else{clearTimeout(timer);orb.style.transform='scale(1)';orb.textContent=count?'Well done':'Ready'}};
+});
+
+/* ---------- quiz ---------- */
+safe('quiz',()=>{
+ const Q=[
+  ['Your presentation is tomorrow and your heart races whenever you think about it.',['Anxious','Bored','Proud'],0,'Anxiety before performing is normal. Practise once out loud, then breathe slowly.'],
+  ['Your group mate submitted their part late again, and the group lost marks.',['Grateful','Frustrated','Calm'],1,'Frustration is a signal that something feels unfair. Raise it calmly with the group.'],
+  ['You got back a test result much higher than you expected.',['Guilty','Lonely','Proud'],2,'Let yourself enjoy it. Notice what you did that worked.'],
+  ['Everyone went home for the weekend and your room feels very quiet.',['Lonely','Excited','Angry'],0,'Loneliness is common at university. A short call or a club activity can help.'],
+  ['You have four deadlines this week and don’t know where to start.',['Relaxed','Jealous','Overwhelmed'],2,'Write every task down, then choose just one to start.'],
+  ['You stayed up until 3am two nights in a row and can’t focus in class.',['Hopeful','Exhausted','Annoyed'],1,'Sleep is not a luxury. Protect tonight’s sleep before adding more study.'],
+  ['A friend remembered your birthday and left a note on your desk.',['Grateful','Nervous','Disappointed'],0,'Tell them it meant something. Sharing gratitude strengthens friendships.'],
+  ['You missed a scholarship by a small margin after working really hard.',['Relieved','Disappointed','Amused'],1,'Disappointment shows you cared. Allow it, then look at what you can try next.']];
+ makeQuiz('qz',Q,s=>`You named ${s} of ${Q.length} feelings correctly.`,'Naming feelings accurately makes them easier to manage.',a=>'Closer to '+a.toLowerCase()+'. ');
+});
+function makeQuiz(p,Q,endText,endTip,wrong){
+ const el=k=>document.getElementById(p+k);let i=0,score=0,done=false;
+ function show(){done=false;
+  if(i>=Q.length){el('Prog').textContent='Finished';el('Text').textContent=endText(score);el('Opts').innerHTML='';el('Tip').textContent=endTip(score);
+   el('Next').textContent='Play again';el('Next').classList.remove('hidden');return}
+  const q=Q[i];el('Prog').textContent=`Question ${i+1} of ${Q.length} · Score ${score}`;el('Text').textContent=q[0];el('Tip').textContent='';
+  el('Opts').innerHTML=q[1].map((o,j)=>`<button data-j="${j}">${o}</button>`).join('');el('Next').classList.add('hidden')}
+ if(typeof endTip==='string'){const t=endTip;endTip=()=>t}
+ el('Opts').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||done)return;done=true;const q=Q[i],j=+b.dataset.j;
+  el('Opts').querySelectorAll('button')[q[2]].classList.add('ok');
+  if(j===q[2]){score++;el('Tip').textContent='Correct. '+q[3]}else{b.classList.add('no');el('Tip').textContent=wrong(q[1][q[2]])+q[3]}
+  el('Next').textContent=i===Q.length-1?'See result':'Next';el('Next').classList.remove('hidden');el('Next').focus()});
+ el('Next').onclick=()=>{if(i>=Q.length){i=0;score=0}else i++;show()};
+ show();
+}
+
+/* ---------- wellness quiz ---------- */
+safe('wquiz',()=>{
+ const Q=[
+  ['What does emotional wellness mean?',['Never feeling sad or stressed','Being able to notice, understand and manage your feelings','Always staying positive'],1,'Everyone has difficult feelings. Wellness is about handling them, not avoiding them.'],
+  ['Which is a healthy way to cope with exam stress?',['Studying all night without sleep','Short study blocks with regular breaks','Skipping meals to save time'],1,'Breaks and sleep help your brain store what you learn.'],
+  ['Why does slow breathing help you calm down?',['It switches on the body’s relaxation response','It makes you fall asleep','It only distracts you'],0,'A long, slow out-breath tells your nervous system it is safe to slow down.'],
+  ['Which of these is a common sign of stress?',['Sleeping well every night','Trouble concentrating and feeling irritable','Feeling relaxed after class'],1,'Stress often shows up in your body and behaviour, not only in your thoughts.'],
+  ['When is it a good idea to seek professional support?',['Only in an emergency','When difficult feelings last for weeks and affect daily life','Never; you should handle it alone'],1,'Asking for help early is a sign of strength, not weakness.'],
+  ['Which habits support emotional wellness the most over time?',['Regular sleep, movement and time with people','Avoiding every difficult task','Scrolling social media late every night'],0,'Small daily habits build resilience for harder days.'],
+  ['A friend says they feel overwhelmed. What is a good first response?',['Tell them everyone is stressed','Listen and ask how you can help','Change the topic to cheer them up'],1,'Feeling heard is often the first thing people need.'],
+  ['How can you handle a harsh thought such as “I always fail”?',['Repeat it until you believe it','Replace it with a kinder, more realistic thought','Ignore all your feelings'],1,'Ask what you would say to a friend, then say it to yourself.']];
+ makeQuiz('wq',Q,s=>`You scored ${s} out of ${Q.length}.`,s=>s>=7?'Excellent. You know a lot about looking after your emotional health.':s>=4?'Good effort. Explore the Learn section to discover more.':'Every answer is a chance to learn. Visit the Learn section and try again.',a=>'The answer is: '+a+'. ');
+});
+
+/* ---------- colouring ---------- */
+safe('colour',()=>{
+ const P=['#c5d8c9','#8fb09b','#b5d6d3','#7fafab','#c9d6dd','#9fb6c8','#ead7b5','#e5c4ae','#dad6cc','#ffffff'];
+ let cur=P[1];const cx=120,cy=120;let shapes=[];
+ const petal=(r0,r1,w,a)=>{const rad=a*Math.PI/180,c=Math.cos(rad),s=Math.sin(rad),pt=(x,y)=>[cx+x*c-y*s,cy+x*s+y*c];
+  const [ax,ay]=pt(r0,0),[bx,by]=pt(r1,0),[c1x,c1y]=pt((r0+r1)/2,w),[c2x,c2y]=pt((r0+r1)/2,-w);
+  return `M${ax} ${ay}Q${c1x} ${c1y} ${bx} ${by}Q${c2x} ${c2y} ${ax} ${ay}Z`};
+ shapes.push(`<circle cx="${cx}" cy="${cy}" r="114"`);
+ for(let k=0;k<12;k++)shapes.push(`<path d="${petal(62,112,26,k*30+15)}"`);
+ for(let k=0;k<12;k++)shapes.push(`<path d="${petal(30,92,20,k*30)}"`);
+ for(let k=0;k<8;k++)shapes.push(`<path d="${petal(14,48,13,k*45+22.5)}"`);
+ for(let k=0;k<12;k++){const a=(k*30+15)*Math.PI/180;shapes.push(`<circle cx="${cx+100*Math.cos(a)}" cy="${cy+100*Math.sin(a)}" r="5"`)}
+ shapes.push(`<circle cx="${cx}" cy="${cy}" r="14"`);
+ let fills=(db.colour&&db.colour.length===shapes.length)?db.colour:shapes.map(()=>'#ffffff');
+ const draw=()=>{$('#mandala').innerHTML=shapes.map((s,i)=>`${s} data-r="${i}" fill="${fills[i]}" tabindex="0" role="button" aria-label="Shape ${i+1}"/>`).join('')};
+ const fill=i=>{fills[i]=cur;$('#mandala').querySelector(`[data-r="${i}"]`).setAttribute('fill',cur);db.colour=fills;save()};
+ $('#swatches').innerHTML=P.map(c=>`<button class="sw" style="background:${c}" data-c="${c}" aria-pressed="${c===cur}" aria-label="${c==='#ffffff'?'White (eraser)':'Colour '+c}"></button>`).join('');
+ $('#swatches').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;cur=b.dataset.c;$('#swatches').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+ $('#mandala').addEventListener('click',e=>{const s=e.target.closest('[data-r]');if(s)fill(+s.dataset.r)});
+ $('#mandala').addEventListener('keydown',e=>{const s=e.target.closest('[data-r]');if(s&&(e.key==='Enter'||e.key===' ')){e.preventDefault();fill(+s.dataset.r)}});
+ $('#colReset').onclick=()=>{fills=shapes.map(()=>'#ffffff');db.colour=fills;save();draw()};
+ $('#colRand').onclick=()=>{const g=[1,12,12,8,12,1],pick=()=>P[Math.floor(Math.random()*(P.length-1))];let i=0;fills=[];
+  g.forEach(n=>{const a=pick(),b=pick();for(let k=0;k<n;k++)fills.push(k%2?b:a)});db.colour=fills;save();draw()};
+ draw();
+});
+
+/* ---------- spinner ---------- */
+safe('spin',()=>{
+ const S=['Drink water','Stretch 2 min','Step outside','Text a friend','Tidy your desk','Breathe 4-4-6','Play one song','3 good things'];
+ const C=['#c5d8c9','#b5d6d3','#ead7b5','#c9d6dd','#e5c4ae','#dad6cc','#b5d6d3','#c5d8c9'];
+ const n=S.length,cx=100,cy=100,R=96;let rot=0,busy=false;
+ $('#spinG').innerHTML=S.map((s,i)=>{const a0=(i/n)*2*Math.PI-Math.PI/2,a1=((i+1)/n)*2*Math.PI-Math.PI/2,am=(a0+a1)/2;
+  const p=(a)=>[cx+R*Math.cos(a),cy+R*Math.sin(a)];const [x0,y0]=p(a0),[x1,y1]=p(a1);const deg=am*180/Math.PI;
+  return `<path d="M${cx} ${cy}L${x0} ${y0}A${R} ${R} 0 0 1 ${x1} ${y1}Z" fill="${C[i]}" stroke="#16161d" stroke-width="1"/><text transform="translate(${cx} ${cy}) rotate(${deg}) translate(56 3)" text-anchor="middle">${s}</text>`}).join('');
+ $('#spinBtn').onclick=()=>{if(busy)return;busy=true;$('#spinRes').textContent='Spinning…';
+  const k=Math.floor(Math.random()*n);const target=360-(k+.5)*(360/n);rot+=(360*5)+((target-rot%360)+360)%360;
+  $('#spinG').style.transform=`rotate(${rot}deg)`;setTimeout(()=>{$('#spinRes').textContent='Your activity: '+S[k];busy=false},reduce?50:3300)};
+});
+
+/* ---------- gratitude & affirmation ---------- */
+safe('gratitude',()=>{
+ const upd=()=>{$('#gCount').textContent=db.grat.length?`Saved ${db.grat.length} time${db.grat.length>1?'s':''}`:''};upd();
+ $('#gForm').addEventListener('submit',e=>{e.preventDefault();const v=['#g1','#g2','#g3'].map(s=>$(s).value.trim());
+  if(v.filter(Boolean).length<3){toast('Add all three, even small ones');return}
+  db.grat.push({t:Date.now(),items:v});save();['#g1','#g2','#g3'].forEach(s=>$(s).value='');upd();toast('Saved. Nice work noticing the good.')});
+ $('#affBtn').onclick=()=>{affI=(affI+1)%AFF.length;showAff()};
+ $('#affCopy').onclick=()=>{navigator.clipboard?.writeText(AFF[affI]).then(()=>toast('Copied'),()=>toast('Copy is not available here'))};
+});
+
+/* ---------- library ---------- */
+safe('library',()=>{
+ let fm='all',ft='any';
+ $('#libMood').innerHTML=[['all','All feelings'],...MK.map(k=>[k,MOODS[k].n])].map(([k,v])=>`<button class="chip" data-f="${k}" aria-pressed="${k==='all'}">${v}</button>`).join('');
+ $('#libTime').innerHTML=[['any','Any length'],['5','5 min or less'],['10','Up to 10 min'],['long','Longer']].map(([k,v])=>`<button class="chip" data-t="${k}" aria-pressed="${k==='any'}">${v}</button>`).join('');
+ function draw(){const q=$('#libSearch').value.trim().toLowerCase();
+  const L=ACTS.filter(a=>(fm==='all'||a.moods.includes(fm))&&(ft==='any'||(ft==='5'?a.m<=5:ft==='10'?a.m<=10:a.m>10))&&(!q||(a.n+' '+a.d).toLowerCase().includes(q)));
+  $('#libGrid').innerHTML=L.map(a=>`<button class="lc" style="background:${a.c}" data-act="${a.id}"><b>${a.n}</b><span>${a.d}</span><em>${a.m} min · ${a.moods.slice(0,3).map(k=>MOODS[k].n).join(', ')}</em></button>`).join('');
+  $('#libNone').classList.toggle('hidden',L.length>0)}
+ $('#libMood').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;fm=b.dataset.f;$('#libMood').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
+ $('#libTime').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ft=b.dataset.t;$('#libTime').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
+ $('#libSearch').addEventListener('input',draw);
+ $('#libGrid').addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b)openAct(b.dataset.act)});
+ draw();
+});
+
+/* ---------- tracker ---------- */
+let calM=new Date();calM.setDate(1);
+function lastByDay(){const o={};for(const e of db.log)o[dk(new Date(e.t))]=e;return o}
+function drawTracker(){
+ const byDay=lastByDay(),now=new Date(),wk=new Date(now);wk.setDate(now.getDate()-6);wk.setHours(0,0,0,0);
+ const week=db.log.filter(e=>e.t>=wk.getTime());
+ $('#kWeek').textContent=week.length;
+ const cnt={};week.forEach(e=>cnt[e.mood]=(cnt[e.mood]||0)+1);const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1])[0];
+ $('#kTop').textContent=top?MOODS[top[0]].n:'–';
+ $('#kAvg').textContent=week.length?(week.reduce((s,e)=>s+e.int,0)/week.length).toFixed(1)+' / 5':'–';
+ const y=calM.getFullYear(),m=calM.getMonth(),first=(new Date(y,m,1).getDay()+6)%7,days=new Date(y,m+1,0).getDate();
+ $('#calTitle').textContent=calM.toLocaleDateString('en-GB',{month:'long',year:'numeric'});
+ let h=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(d=>`<div class="dh">${d}</div>`).join('')+'<div></div>'.repeat(first);
+ for(let d=1;d<=days;d++){const key=y+'-'+pad(m+1)+'-'+pad(d),e=byDay[key],today=key===dk(now);
+  h+=`<div class="d ${e?'m':''} ${today?'t':''}" ${e?`style="background:${MOODS[e.mood].c}" title="${MOODS[e.mood].n}, intensity ${e.int}"`:''}>${d}</div>`}
+ $('#cal').innerHTML=h;
+ let b='';for(let i=6;i>=0;i--){const d=new Date(now);d.setDate(now.getDate()-i);const e=byDay[dk(d)],lbl=d.toLocaleDateString('en-GB',{weekday:'short'});
+  b+=`<div>${e?`<span style="color:var(--ink);font-weight:700">${e.int}</span><i style="height:${e.int*18+8}%;background:${MOODS[e.mood].c}" title="${MOODS[e.mood].n}"></i>`:'<i class="e"></i>'}${lbl}</div>`}
+ $('#bars').innerHTML=b;
+ const rec=db.log.slice(-5).reverse();
+ $('#log').innerHTML=rec.length?rec.map(e=>`<li>${face(e.mood)}<span><b>${MOODS[e.mood].n}</b> · ${e.int}/5 · ${esc(e.cause)}<br><span class="small">${fmt(e.t)}</span></span></li>`).join(''):'<li>No check-ins yet. <a href="#checkin">Do your first one</a>.</li>';
+}
+function refreshAll(){
+ safe('tracker',drawTracker);
+ safe('ring',()=>{const byDay=lastByDay(),now=new Date();let n=0;for(let i=0;i<7;i++){const d=new Date(now);d.setDate(now.getDate()-i);if(byDay[dk(d)])n++}
+  $('#ringArc').setAttribute('stroke-dasharray',`${(n/7)*301.6} 302`);$('#ringArc').style.visibility=n?'visible':'hidden';$('#ringPct').textContent=n+'/7';
+  const last=db.log[db.log.length-1];$('#stLast').textContent=last?MOODS[last.mood].n:'None yet';
+  const wk=db.log.filter(e=>e.t>=Date.now()-7*864e5);$('#stAvg').textContent=wk.length?(wk.reduce((s,e)=>s+e.int,0)/wk.length).toFixed(1):'–';
+  $('#stJ').textContent=db.journal.length});
+ $('#sampleNote').textContent=db.sample?'Sample data is shown. Clear it before real use.':'';
+}
+safe('trackerUI',()=>{
+ $('#legend').innerHTML=MK.map(k=>`<span style="--c:${MOODS[k].c}">${MOODS[k].n}</span>`).join('');
+ $('#calPrev').onclick=()=>{calM.setMonth(calM.getMonth()-1);drawTracker()};
+ $('#calNext').onclick=()=>{calM.setMonth(calM.getMonth()+1);drawTracker()};
+ $('#sampleBtn').onclick=()=>{const plan=[['anxious',4,'Studies and exams','relax'],['exhausted',3,'Health or sleep','break'],['overwhelmed',4,'Studies and exams','organise'],['frustrated',3,'Friends or relationships','relax'],['happy',2,'Not sure','relax'],['sad',3,'Family','talk'],['happy',3,'Friends or relationships','motivation']];
+  const now=new Date();plan.forEach((p,i)=>{const d=new Date(now);d.setDate(now.getDate()-(6-i));d.setHours(9+i,15,0,0);db.log.push({t:d.getTime(),mood:p[0],int:p[1],cause:p[2],need:p[3]})});
+  db.log.sort((a,b)=>a.t-b.t);db.sample=true;save();refreshAll();toast('Sample week added')};
+ $('#clearBtn').onclick=()=>modal('Clear all your data?','<p>This removes every check-in, journal entry and gratitude list from this browser. It cannot be undone.</p>',[{label:'Yes, clear everything',fn:()=>{db={log:[],journal:[],grat:[]};save();refreshAll();drawJ();toast('All data cleared')}},{label:'Cancel',alt:1}]);
+});
+
+/* ---------- journal ---------- */
+const PROMPTS=['Write freely','What made me feel this way today?','What is one thing I did well?','What do I need to let go of?','What is one small thing I can do for myself tomorrow?'];
+let jp=0;
+function drawJ(){
+ $('#jList').innerHTML=db.journal.length?db.journal.slice().reverse().map(e=>`<div class="entry"><span class="small">${fmt(e.t)}</span><br><b>${esc(e.p)}</b><p>${esc(e.text)}</p><button data-del="${e.t}">Delete</button></div>`).join(''):'<p class="muted">Your entries will appear here. Only you can see them on this device.</p>';
+ safe('ring',()=>$('#stJ').textContent=db.journal.length)}
+safe('journal',()=>{
+ $('#jPrompts').innerHTML=PROMPTS.map((p,i)=>`<button type="button" class="chip" data-p="${i}" aria-pressed="${i===0}">${p}</button>`).join('');
+ $('#jPrompts').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;jp=+b.dataset.p;$('#jPrompts').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#jLabel').textContent=PROMPTS[jp];$('#jText').focus()});
+ try{$('#jText').value=sessionStorage.getItem('cc-draft')||''}catch(e){}
+ $('#jText').addEventListener('input',()=>{try{sessionStorage.setItem('cc-draft',$('#jText').value)}catch(e){}});
+ $('#jForm').addEventListener('submit',e=>{e.preventDefault();const text=$('#jText').value.trim();if(!text){$('#jMsg').textContent='Write something first.';return}
+  db.journal.push({t:Date.now(),p:PROMPTS[jp],text});save();$('#jText').value='';try{sessionStorage.removeItem('cc-draft')}catch(e){}$('#jMsg').textContent='Saved privately.';drawJ()});
+ $('#jList').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;const t=+b.dataset.del;
+  modal('Delete this entry?','<p>This cannot be undone.</p>',[{label:'Delete',fn:()=>{db.journal=db.journal.filter(x=>x.t!==t);save();drawJ()}},{label:'Cancel',alt:1}])});
+ drawJ();
+});
+
+/* ---------- guides ---------- */
+safe('guides',()=>{
+ const G=[['Exam stress','var(--pink)',['Plan revision in short blocks with breaks, not all-nighters.','Test yourself with past papers instead of only rereading.','Sleep the night before; memory is stored during sleep.','On the day, arrive early and breathe slowly before you start.']],
+  ['Presentation anxiety','var(--aqua)',['Practise out loud at least twice, once in front of someone.','Know your first two sentences by heart.','A racing heart is normal; slow your out-breath.','Pause and look at a friendly face if you lose your place.']],
+  ['Adjusting to university life','var(--sun)',['Feeling unsettled in the first months is very common.','Join one club or study group to meet people.','Keep a simple weekly routine for meals and sleep.','Call home, but also build connections on campus.']],
+  ['Time management','var(--lav)',['List every deadline in one calendar.','Use the 25-minute focus sprint for hard tasks.','Do the most important task first each day.','Say no to extra commitments when you are full.']],
+  ['Sleep and screen time','var(--coral)',['Aim for a similar bedtime most nights.','Stop scrolling 30 minutes before sleep.','Keep your phone away from your bed.','Avoid caffeine after mid-afternoon.']],
+  ['Loneliness and homesickness','var(--mist)',['Many students feel lonely; you are not the only one.','Say yes to small invitations, even when unsure.','Schedule regular calls with family or old friends.','Talk to a counsellor if it doesn’t ease after a few weeks.']]];
+ $('#guideList').innerHTML=G.map((g,i)=>`<details style="background:${g[1]}" ${i<3?'open':''}><summary>${g[0]}</summary><ul>${g[2].map(x=>`<li>${x}</li>`).join('')}</ul></details>`).join('');
+});
+
+/* ---------- boot ---------- */
+safe('plan',()=>{const last=db.log[db.log.length-1];if(last)renderPlan(last,false);else renderPlan({mood:'anxious',int:3,cause:'Studies and exams',need:'relax'},true)});
+refreshAll();
+}
+</script>
+</body>
+</html>
