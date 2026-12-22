@@ -1,4 +1,4 @@
-# CalmCube
+# CalmSpace
 
 An emotional wellness website for university students.
 
@@ -17,4 +17,4 @@ Open `index.html` in any modern browser. The whole site is this one file.
 - Fill in the campus counselling unit contact in the **Get Support** section.
 - Check that the helpline numbers are still correct.
 
-CalmCube is a self-care tool and not a medical or counselling service.
+CalmSpace is a self-care tool and not a medical or counselling service.

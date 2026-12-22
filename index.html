@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CalmCube</title>
-<meta name="claude:search" content="CalmCube is an emotional wellness website for university students. Visitors check in with how they feel, get a personalised Calm Plan of short activities, learn about emotions with a clickable emotion wheel, play calming games such as guided breathing, a feelings quiz, a wellness quiz and mindful colouring, and keep a private mood tracker and journal. Bright, cheerful sky-blue, mint and sunny-yellow look with rounded cards and an optional dark mode, similar to a mental health or self-care app.">
+<title>CalmSpace</title>
+<meta name="claude:search" content="CalmSpace is an emotional wellness website for university students. Visitors check in with how they feel, get a personalised Calm Plan of short activities, learn about emotions with a clickable emotion wheel, play calming games such as guided breathing, a feelings quiz, a wellness quiz and mindful colouring, and keep a private mood tracker and journal. Bright, cheerful sky-blue, mint and sunny-yellow look with rounded cards and an optional dark mode, similar to a mental health or self-care app.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700;800&display=swap">
 <style>
@@ -231,9 +231,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-bet
 
 <header>
   <div class="bar">
-    <a class="logo" href="#home" aria-label="CalmCube home">
+    <a class="logo" href="#home" aria-label="CalmSpace home">
       <svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3 35 11.5v17L20 37 5 28.5v-17z" fill="#d5ccff" stroke="#16161d" stroke-width="2.2" stroke-linejoin="round"/><path d="M5 11.5 20 20l15-8.5M20 20v17" fill="none" stroke="#16161d" stroke-width="2.2" stroke-linejoin="round"/><path d="M20 3 35 11.5 20 20 5 11.5z" fill="#a8ebd3" stroke="#16161d" stroke-width="2.2" stroke-linejoin="round"/><path d="M20 20 35 11.5v17L20 37z" fill="#9fd8f7" stroke="#16161d" stroke-width="2.2" stroke-linejoin="round"/></svg>
-      CalmCube
+      CalmSpace
     </a>
     <nav aria-label="Main">
       <a href="#learn">Learn</a><a href="#checkin">Check-in</a><a href="#play">Play &amp; Relax</a><a href="#library">Activities</a><a href="#tracker">Mood Tracker</a><a href="#journal">Reflection</a><a href="#guides">Student Guides</a><a href="#support">Get Support</a>
@@ -248,13 +248,13 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-bet
     <div>
       <p class="kick">A digital emotional wellness space for university students</p>
       <h1>Your feelings matter. Take a moment for yourself.</h1>
-      <p class="lead">University life can be a lot. CalmCube helps you notice how you feel, pick a small activity that fits, and build calmer habits over time. It takes one minute to start, and nothing you enter leaves your device.</p>
+      <p class="lead">University life can be a lot. CalmSpace helps you notice how you feel, pick a small activity that fits, and build calmer habits over time. It takes one minute to start, and nothing you enter leaves your device.</p>
       <div class="row" style="margin-top:22px">
         <a class="btn" href="#checkin">Check how you're feeling</a>
         <a class="btn alt" href="#library">Explore activities</a>
       </div>
     </div>
-    <div class="dash" aria-label="Your CalmCube dashboard">
+    <div class="dash" aria-label="Your CalmSpace dashboard">
       <div class="dash-top">
         <div><b>Hi there,</b><div class="muted">How are you doing today?</div></div>
         <a class="btn sm" href="#checkin">Check in</a>
@@ -326,7 +326,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-bet
         <h3>How it works</h3>
         <ol>
           <li>Pick the feeling that is closest, even if it isn't exact.</li>
-          <li>CalmCube matches your feeling and your need to short activities.</li>
+          <li>CalmSpace matches your feeling and your need to short activities.</li>
           <li>Each check-in is added to your Mood Tracker so you can spot patterns.</li>
         </ol>
         <p class="small">This is a self-care tool, not a diagnosis. If you are struggling a lot, please talk to someone. See <a href="#support">Get Support</a>.</p>
@@ -480,7 +480,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-bet
     <div>
       <p class="kick">Need more support?</p>
       <h2>You don't have to handle it alone</h2>
-      <p class="muted">CalmCube is for everyday self-care. It cannot replace a counsellor, doctor or someone you trust. Reach out if:</p>
+      <p class="muted">CalmSpace is for everyday self-care. It cannot replace a counsellor, doctor or someone you trust. Reach out if:</p>
       <ul class="signs">
         <li>Low, anxious or numb feelings last most days for two weeks or more.</li>
         <li>Your sleep, eating, classes or friendships are clearly affected.</li>
@@ -506,7 +506,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-bet
 
 <footer>
   <div class="wrap">
-    <span><b style="color:var(--ink)">CalmCube</b> · Check in. Find your calm. Take your next step.</span>
+    <span><b style="color:var(--ink)">CalmSpace</b> · Check in. Find your calm. Take your next step.</span>
     <span>A student wellness project. Not a medical service. Your data stays in your browser.</span>
   </div>
 </footer>
@@ -520,7 +520,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-bet
 {
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const safe=(name,fn)=>{try{fn()}catch(e){console.error('CalmCube: '+name+' failed',e)}};
+const safe=(name,fn)=>{try{fn()}catch(e){console.error('CalmSpace: '+name+' failed',e)}};
 const pad=n=>String(n).padStart(2,'0');
 const dk=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const fmt=t=>new Date(t).toLocaleDateString('en-GB',{day:'numeric',month:'short'})+', '+new Date(t).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
@@ -537,10 +537,10 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
 
 /* ---------- storage ---------- */
-const KEY='calmcube-v1';
+const KEY='calmspace-v1',OLDKEY='calmcube-v1';
 let db={log:[],journal:[],grat:[]};
-try{const s=JSON.parse(localStorage.getItem(KEY));if(s)db=Object.assign(db,s)}catch(e){}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){toast('Could not save on this browser')}};
+try{const s=JSON.parse(localStorage.getItem(KEY)||localStorage.getItem(OLDKEY));if(s)db=Object.assign(db,s)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(db));localStorage.removeItem(OLDKEY)}catch(e){toast('Could not save on this browser')}};
 
 let tt;
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.remove('hidden');clearTimeout(tt);tt=setTimeout(()=>t.classList.add('hidden'),2600)}
@@ -686,7 +686,7 @@ function renderPlan(e,example){
  <p style="max-width:62ch">${m.sub}</p>
  <div class="pgrid">${list.map(a=>`<div class="pc"><span class="tag" style="background:${a.c}">${a.m} min</span><h3 style="margin:0">${a.n}</h3><p style="margin:0">${a.d}</p><button class="btn sm" data-act="${a.id}">Start</button></div>`).join('')}</div>
  ${urgent?`<div class="help"><h3>Talking to someone can help</h3><p style="margin:0">You chose a strong feeling or said you need someone to talk to. A friend, family member or your campus counsellor can help you carry this. <a href="#support"><b>See support options</b></a>.</p></div>`:''}
- <p class="small" style="margin-top:16px">${example?'This is an example plan. Complete the check-in above to get your own. ':''}CalmCube suggestions are for self-care, not a clinical assessment.</p>`;
+ <p class="small" style="margin-top:16px">${example?'This is an example plan. Complete the check-in above to get your own. ':''}CalmSpace suggestions are for self-care, not a clinical assessment.</p>`;
 }
 $('#planBox').addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b)openAct(b.dataset.act)});
 
